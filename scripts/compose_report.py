@@ -21,12 +21,20 @@ import copy
 import datetime as dt
 import json
 import pathlib
+import re as _re
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
 from common import REPORT_BANNER, REPORT_TYPE, attach_pagination, call_tool_once, collect_detail_pages, paid_call_scope, json_dumps, load_json_file, print_json
 import mcp_client
+from tm_conclusions import synthesize_tm_conclusions
 from semantic_review import prepare_draft
 from render_report import render_html, render_markdown, html_to_pdf
+from tm_matrix_model import build_tm_matrix_model
+from tm_hygiene import clean_tm_payload, summarize_hygiene
+from tm_cross_probe import probe_tm_cross
+from tm_forensics import analyze_tm_forensics
+from deliver_tm_workbook import build_tm_workbook
+from deliver_tm_matrix import write_tm_matrix_html
 
 SAMPLE_PATH = pathlib.Path(__file__).resolve().parent.parent / "assets" / "report.example.json"
 
@@ -35,6 +43,44 @@ T_FUZZY = "trademark_bigdata_fuzzy_search"
 T_SEARCH = "trademark_bigdata_trademark_search"
 T_PROFILE = "trademark_bigdata_trademark_profile"
 T_STATS = "trademark_bigdata_trademark_stats"
+T_DETAIL = "trademark_bigdata_detail"
+T_REGISTER_SEARCH = "trademark_bigdata_register_search"
+
+
+def _available_tool_names() -> set[str]:
+    try:
+        if not mcp_client.get_connection_config():
+            return set()
+        return set(mcp_client.tool_names())
+    except Exception:
+        return set()
+
+
+def _safe_filename(name: str) -> str:
+    cleaned = _re.sub(r'[\\/:*?"<>|\s]+', "_", str(name or "").strip()).strip("_")
+    return (cleaned or "目标企业")[:40]
+
+
+def generate_deliverables(payload: Dict[str, Any], out_dir: pathlib.Path) -> List[Dict[str, str]]:
+    """Produce 4-Sheet Trademark Workbook (.xlsx) & 45-Class Matrix HTML."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    subject = payload.get("subject") or {}
+    core = payload.setdefault("core_analysis", {})
+    if "tm_matrix" not in core:
+        core["tm_matrix"] = build_tm_matrix_model(
+            payload, dry_run=bool((payload.get("data_source") or {}).get("dry_run"))
+        )
+    safe_name = _safe_filename(str(subject.get("enterprise") or subject.get("match_raw") or "目标企业"))
+    xlsx_path = out_dir / f"商标资产与45类矩阵台账_{safe_name}.xlsx"
+    html_path = out_dir / f"商标45类防线与冲突看板_{safe_name}.html"
+    build_tm_workbook(payload, xlsx_path)
+    write_tm_matrix_html(payload, html_path)
+    deliverables = [
+        {"kind": "xlsx", "title": "商标资产与45类分类矩阵台账（4-Sheet Excel）", "path": str(xlsx_path)},
+        {"kind": "matrix_html", "title": "商标45类防线矩阵与近似冲突看板（HTML）", "path": str(html_path)},
+    ]
+    payload["deliverables"] = deliverables
+    return deliverables
 
 
 # --------------------------------------------------------------------------- #
@@ -305,9 +351,11 @@ def build_caliber(subject: Mapping[str, Any]) -> Dict[str, Any]:
     detail_filter = "申请人=目标企业"
     if subject.get("tmStatus"):
         detail_filter += f"，商标状态={subject['tmStatus']}"
+    kw_labels = {"name": "企业名称", "socialCreditCode": "统一社会信用代码", "regNumber": "注册号", "nameId": "企业ID"}
+    kw_cn = kw_labels.get(str(subject.get("keywordType") or "name"), str(subject.get("keywordType") or "企业名称"))
     return {
         "match_target": subject.get("enterprise") or subject.get("match_raw"),
-        "match_type": f"商标概况按企业主体匹配（keywordType={subject.get('keywordType', 'name')}）；检索支持商标名称/申请号/申请人/代理机构",
+        "match_type": f"商标概况按企业主体匹配（匹配依据：{kw_cn}）；检索支持商标名称/申请号/申请人/代理机构",
         "data_scope": f"商标概况和趋势统计（企业整体口径）；商标检索明细（明细筛选：{detail_filter}）；状态分布、类别分布",
         "products": ["商标检索", "商标概况", "商标趋势统计"],
         "limit": "数据来自商标公开数据库；少量字段可能存在更新延迟。",
@@ -647,7 +695,7 @@ def build_abstract(subject: Mapping[str, Any], core: Mapping[str, Any], metrics:
 # Dry-run sample
 # --------------------------------------------------------------------------- #
 
-def build_dry_run_payload(raw: str, keyword_type: str) -> Dict[str, Any]:
+def build_dry_run_payload(raw: str, keyword_type: str, *, include_extended: bool = True, deep_probe: bool = True) -> Dict[str, Any]:
     try:
         sample = load_json_file(SAMPLE_PATH)
     except Exception:
@@ -655,9 +703,25 @@ def build_dry_run_payload(raw: str, keyword_type: str) -> Dict[str, Any]:
     sample = sample if isinstance(sample, dict) else {}
     subject = sample.get("subject") or {"enterprise": raw, "matchKeyword": raw, "keywordType": keyword_type, "match_raw": raw}
     subject = {**subject, "match_raw": raw, "keywordType": keyword_type}
-    core = sample.get("core_analysis") or {}
+    core = copy.deepcopy(sample.get("core_analysis") or {})
+    if not include_extended:
+        core.pop("tm_detail_ext", None)
+        core.pop("tm_register_search_ext", None)
+    _, tm_aud = clean_tm_payload(core.get("search_records") or [], dataset="商标检索明细", key_fields=("申请号", "商标名称", "国际分类"))
     metrics = sample.get("metrics") or []
-    return apply_content_review(_assemble(subject, core, metrics, dry_run=True))
+    report = apply_content_review(_assemble(subject, core, metrics, dry_run=True))
+    report["core_analysis"]["tm_forensics"] = analyze_tm_forensics(
+        report["core_analysis"],
+        cross_probe={"probed": True, "tm_dispute_samples": 0, "hearing_samples": 0, "brand_names": []} if deep_probe else None,
+        deep_probe_enabled=deep_probe,
+        extended_enabled=include_extended,
+    )
+    report.setdefault("data_source", {})["data_hygiene"] = summarize_hygiene([tm_aud])
+    report["data_source"]["enabled_modules"] = {
+        "extended_enabled": bool(include_extended),
+        "deep_probe_enabled": bool(deep_probe),
+    }
+    return synthesize_tm_conclusions(report)
 
 
 # --------------------------------------------------------------------------- #
@@ -778,7 +842,17 @@ def apply_content_review(report: Mapping[str, Any]) -> Dict[str, Any]:
 
 
 @paid_call_scope
-def build_payload(raw: str, keyword_type: str, tm_status: Optional[str], page_size: int, max_pages: Optional[int] = 1) -> Dict[str, Any]:
+def build_payload(
+    raw: str,
+    keyword_type: str,
+    tm_status: Optional[str],
+    page_size: int,
+    max_pages: Optional[int] = 1,
+    *,
+    include_extended: bool = False,
+    deep_probe: bool = False,
+    probe_top: int = 10,
+) -> Dict[str, Any]:
     if isinstance(max_pages, bool) or not isinstance(max_pages, int) or max_pages < 1:
         raise ValueError("max_pages 必须为正整数")
     resolved = resolve_enterprise_name(raw)
@@ -796,15 +870,55 @@ def build_payload(raw: str, keyword_type: str, tm_status: Optional[str], page_si
     profile = _safe_call(T_PROFILE, mk_args)
     stats = _safe_call(T_STATS, mk_args)
     search = _collect_detail_pages(T_SEARCH, search_args, max_pages)
+    # First step after MCP retrieval: deduplicate & validate dates
+    search, search_aud = clean_tm_payload(search, dataset="商标检索明细")
+    hygiene_audits = [search_aud]
     search_total = _safe_total(search) if isinstance(search, dict) else None
 
     subject = build_subject(raw, resolved, keyword_type)
     subject["tmStatus"] = tm_status
     core = build_core_analysis(profile, search, stats, enterprise, tm_status)
+
+    ext_products: List[Dict[str, str]] = []
+    if include_extended:
+        avail = _available_tool_names()
+        raw_items = _first_list(search)
+        if T_DETAIL in avail and raw_items:
+            first_id = next((str(x.get("id") or x.get("tmId") or x.get("_id") or "").strip() for x in raw_items if isinstance(x, dict) and (x.get("id") or x.get("tmId") or x.get("_id"))), "")
+            if first_id:
+                det = _safe_call(T_DETAIL, {"matchKeyword": first_id})
+                if isinstance(det, dict) and not _is_api_error(det):
+                    core["tm_detail_ext"] = det
+                    ext_products.append({"name": "商标详情", "product_id": "66ed53be15858a879f40232a"})
+        if T_REGISTER_SEARCH in avail and raw_items:
+            first_tm = next((str(x.get("tmName") or "").strip() for x in raw_items if isinstance(x, dict) and str(x.get("tmName") or "").strip()), "")
+            cls_match = _re.search(r"(\d+)", str(raw_items[0].get("tmType") or raw_items[0].get("intCls") or raw_items[0].get("internationalClass") or "")) if isinstance(raw_items[0], dict) else None
+            if first_tm and cls_match:
+                reg_res = _safe_call(T_REGISTER_SEARCH, {"matchKeyword": first_tm, "trademarkType": cls_match.group(1)})
+                if isinstance(reg_res, dict) and not _is_api_error(reg_res):
+                    reg_res, reg_aud = clean_tm_payload(reg_res, dataset="注册近似检索")
+                    hygiene_audits.append(reg_aud)
+                    core["tm_register_search_ext"] = reg_res
+                    ext_products.append({"name": "商标注册检索", "product_id": "66c702b725f04ab44cd24cad"})
+
     metrics = build_metrics(profile if isinstance(profile, dict) else {}, search_total, stats if isinstance(stats, dict) else {})
     # --- Enterprise profile enrichment (from fuzzy_search) ---
     _enrich_metrics_with_profile(metrics, resolved.get("record") if isinstance(resolved, dict) else None)
     report = apply_content_review(_assemble(subject, core, metrics, dry_run=False))
+    if ext_products:
+        report.setdefault("data_source", {}).setdefault("products", []).extend(ext_products)
+    probe_res = probe_tm_cross(enterprise) if (deep_probe and probe_top > 0) else None
+    report["core_analysis"]["tm_forensics"] = analyze_tm_forensics(
+        report["core_analysis"],
+        cross_probe=probe_res,
+        deep_probe_enabled=bool(deep_probe),
+        extended_enabled=bool(include_extended),
+    )
+    report.setdefault("data_source", {})["data_hygiene"] = summarize_hygiene(hygiene_audits)
+    report["data_source"]["enabled_modules"] = {
+        "extended_enabled": bool(include_extended),
+        "deep_probe_enabled": bool(deep_probe),
+    }
     return attach_pagination(report, {"商标检索明细": search})
 
 
@@ -823,22 +937,40 @@ def main() -> None:
     parser.add_argument("--output", help="输出 JSON 路径；省略则打印到 stdout")
     parser.add_argument("--report-output", help="同时输出 HTML 报告（.html）与 Markdown 报告（.md）")
     parser.add_argument("--pdf-output", help="额外输出 PDF 报告（.pdf）；需要 Playwright + Chromium")
+    parser.add_argument("--basic-only", action="store_true", help="仅调用基础商标工具，不探测商标详情与注册近似检索扩展接口（交付物中直接隐藏扩展板块）")
+    parser.add_argument("--probe-top", type=int, default=10, help="L4跨风控与经营品牌穿透上限（默认10）")
+    parser.add_argument("--no-deep-probe", action="store_true", help="关闭L4跨风控涉诉与经营品牌对齐穿透（交付物中直接隐藏L4板块）")
+    parser.add_argument("--no-deliverables", action="store_true", help="跳过生成商标 Excel 与 45 类矩阵看板 HTML")
     args = parser.parse_args()
 
     if args.max_pages < 1:
         parser.error("--max-pages 必须为正整数")
+    ext_on = not args.basic_only
+    deep_on = not args.no_deep_probe
     if args.dry_run:
-        payload = build_dry_run_payload(args.enterprise, args.keyword_type)
+        payload = build_dry_run_payload(args.enterprise, args.keyword_type, include_extended=ext_on, deep_probe=deep_on)
     else:
-        payload = build_payload(args.enterprise, args.keyword_type, args.tm_status, args.page_size, args.max_pages)
+        payload = build_payload(
+            args.enterprise, args.keyword_type, args.tm_status, args.page_size, args.max_pages,
+            include_extended=ext_on, deep_probe=deep_on, probe_top=max(0, args.probe_top),
+        )
 
     payload = prepare_draft(payload)
+
+    if not args.no_deliverables:
+        deliv_dir = None
+        if args.report_output:
+            deliv_dir = pathlib.Path(args.report_output).expanduser().parent
+        elif args.output:
+            deliv_dir = pathlib.Path(args.output).expanduser().parent
+        if deliv_dir is not None:
+            generate_deliverables(payload, deliv_dir)
 
     if args.output:
         out = pathlib.Path(args.output).expanduser()
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json_dumps(payload, pretty=True), encoding="utf-8")
-        print_json({"ok": True, "json": str(out), "dry_run": args.dry_run})
+        print_json({"ok": True, "json": str(out), "dry_run": args.dry_run, "deliverables": payload.get("deliverables", [])})
     else:
         print_json(payload)
 

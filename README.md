@@ -156,6 +156,20 @@ python scripts/compose_report.py \
 
 HTML 打开时先显示生成期内嵌的静态 SVG 图表，无需 JavaScript；允许 JavaScript 时再以 ECharts 增强 tooltip、图例等交互，交互失败仍保留静态图表。静态优先渲染不保证会剥离 SVG / 图片或只展示 HTML 源码的平台能显示图表。
 
+<!-- DOMAIN_DELIVERABLES_README_DOC -->
+### 领域原生交付物（Multi-Format Deliverables）
+
+除标准 `report.html` / `report.md` / `report.json` 外，默认还在同一输出目录自动生成贴合本领域工作流的高价值交付件：
+
+| 文件 | 说明 |
+| --- | --- |
+| `商标资产与45类矩阵台账_<主体>.xlsx` | 4-Sheet 商标台账（商标资产总览 / 45类国际分类矩阵 / 状态与申请注册趋势 / 商标明细与近似检索） |
+| `商标45类防线与冲突看板_<主体>.html` | 纯离线交互 45 类国际分类防线热力矩阵与近似检索看板（含年度申请注册趋势 + 静态 `<svg>` 保底），零外部 CDN |
+
+- 依赖扩展：`openpyxl`；可在命令行附加 `--no-deliverables` 仅输出基础 HTML/MD/JSON。
+- 兼容性参数：附加 `--basic-only` 可跳过本 Skill 兼容新增的扩展 MCP 工具调用（`trademark_bigdata_detail`、`trademark_bigdata_register_search`），仅保留基础工具调用。
+- **核验与边界**：1–45 类尼斯分类覆盖与商标检索仅作存量盘点与近似初筛，不替代正式商标近似混淆或侵权法律评估。
+
 ### 重渲染已有 JSON
 
 不重新调用 MCP，直接从已有 JSON 重渲染：
