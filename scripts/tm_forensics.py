@@ -115,7 +115,7 @@ def analyze_tm_forensics(
         brands = list(cross_probe.get("brand_names") or [])
         cross_rows.append({
             "核验维度": "商标侵权/字号纠纷开庭核查",
-            "来源MCP": "enterprise-risk-mcp-server",
+            "来源MCP": "司法涉诉与品牌专项数据",
             "核查结果": f"开庭样本 {hear_cnt} 条中命中商标/不正当竞争/侵权相关 {tm_disp} 条",
             "关注级别": "高关注" if tm_disp >= 2 else ("中关注" if tm_disp == 1 else "提示参考"),
         })
@@ -124,7 +124,7 @@ def analyze_tm_forensics(
             unmatched = [b for b in brands if b and b not in tm_names_joined]
             cross_rows.append({
                 "核验维度": "经营品牌与商标样本对齐",
-                "来源MCP": "enterprise-operation-mcp-server",
+                "来源MCP": "司法涉诉与品牌专项数据",
                 "核查结果": f"识别经营品牌 {len(brands)} 个（{'、'.join(brands[:4])}）；样本明细未直接命中 {len(unmatched)} 个",
                 "关注级别": "中关注" if unmatched else "提示参考",
             })
