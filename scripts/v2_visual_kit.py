@@ -17,7 +17,7 @@ DOMAIN_REF_BASIS = '国家知识产权局商标局公开注册/申请公告、�
 BRIEF_PREFIX = '商标防线速报'
 LAYOUT_MODE = 'standard'
 
-DOMAIN_GLOSSARY: List[Tuple[str, str]] = [('尼斯分类 45 类矩阵', '国际通用商品（1–34 类）与服务（35–45 类）商标分类体系；全类覆盖用于核心主品牌防御抢注。'), ('核心防御缺口', '对比企业主营业务所在核心类别与关联防御类别（如 9 类软件、35 类广告销售、42 类技术服务），定位未覆盖盲区。'), ('商标无效率与驳回', '统计失效、驳回或撤三商标占比，评估品牌命名显著性与续展维护规范度。'), ('续展窗口提醒', '注册商标有效期 10 年，期满前 12 个月进入法定续展期，提前预警防止核心品牌脱保。'), ('L4 侵权维权与品牌对齐', '关联企业涉商标权纠纷案件与实际经营品牌名，验证注册资产与商业使用的匹配度。'), ('代理通道集中度', '展示高频合作商标代理机构，辅助评估知产外包集中风险。')]
+DOMAIN_GLOSSARY: List[Tuple[str, str]] = [('尼斯分类 45 类矩阵', '国际通用商品（1–34 类）与服务（35–45 类）商标分类体系；全类覆盖用于核心主品牌防御抢注。'), ('核心防御缺口', '对比企业主营业务所在核心类别与关联防御类别（如 9 类软件、35 类广告销售、42 类技术服务），定位未覆盖盲区。'), ('商标无效率与驳回', '统计失效、驳回或撤三商标占比，评估品牌命名显著性与续展维护规范度。'), ('续展窗口提醒', '注册商标有效期 10 年，期满前 12 个月进入法定续展期，提前预警防止核心品牌脱保。'), ('侵权维权与品牌对齐', '关联企业涉商标权纠纷案件与实际经营品牌名，验证注册资产与商业使用的匹配度。'), ('代理通道集中度', '展示高频合作商标代理机构，辅助评估知产外包集中风险。')]
 
 _LEGACY_COPY_REPLACEMENTS: Tuple[Tuple[str, str], ...] = (
     (
@@ -132,7 +132,7 @@ _HL_PATTERN = re.compile(
     r"人工核实|原件核验|现场验厂|补充核查|签署CP|提前续证|专利FTO|供应商入库|技术标前置对接|联合体投标|备选二供|降本替代|精准破冰|扩样复核|重点跟进|对标突破"
     r")"
     r"|(?P<num>"
-    r"(?:CR\d|P[012](?:/P[012])?|L[1-4](?:\s*[–-]\s*L?[1-4])?|T[1-4]|Q[1-4]|Top\s*\d+)(?:\s*[≈约]\s*\d+(?:\.\d+)?%?)?"
+    r"(?<![A-Za-z0-9-])(?:CR\d|P[012](?:/P[012])?|L[1-4](?:\s*[–-]\s*L?[1-4])?|T[1-4]|Q[1-4]|Top\s*\d+)(?![A-Za-z0-9:])(?:\s*[≈约]\s*\d+(?:\.\d+)?%?)?"
     r"|\d{4}-\d{2}-\d{2}(?:\s*[至–-]\s*\d{4}-\d{2}-\d{2})?"
     r"|\d{4}\s*[–-]\s*\d{4}"
     r"|\d{4}\s*年"
@@ -585,7 +585,7 @@ def _render_top_v2_blocks(payload: Mapping[str, Any]) -> Tuple[str, str]:
         '</div><span class="v2-badge">阅读说明与术语表</span></div>'
         f'<div class="bv-gloss-grid">{gloss_items}</div>'
         '</section>'
-        f'<footer class="v2-print-footer">{_esc(target)} · {_esc(DOMAIN_NAME)}（V2 旗舰出版级打印视图） · 生成日期 {_esc(gen_at)}</footer>'
+        f'<footer class="v2-print-footer">{_esc(target)} · {_esc(DOMAIN_NAME)}（A4 打印视图） · 生成日期 {_esc(gen_at)}</footer>'
     )
     return exec_html + cal_html + issues_html, bottom_html
 
@@ -705,7 +705,7 @@ def render_domain_brief_md(payload: Mapping[str, Any]) -> str:
     lines.extend([
         "",
         "---",
-        f"注：完整交互式筛选看板、矢量图表与可编辑 Office 台账请查看同目录 `.html` 旗舰看板、`.pdf` 与 `.xlsx`/`.docx`/`.pptx` 文件（生成日期：{str(ds.get('generated_at') or '')[:10] or '-'}）。",
+        f"注：完整交互式筛选看板、矢量图表与可编辑 Office 台账请查看同目录 `.html` 交互看板、`.pdf` 与 `.xlsx`/`.docx`/`.pptx` 文件（生成日期：{str(ds.get('generated_at') or '')[:10] or '-'}）。",
     ])
     return "\n".join(lines).rstrip() + "\n"
 

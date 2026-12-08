@@ -47,12 +47,6 @@ _HEDGE_ONLY_RE = re.compile(
 _ACTION_RE = re.compile(r"(建议|优先|应当|核查|核验|跟进|重点|立即|纳入|锁定|预警|排查|切入|拓展)")
 
 
-def _s(v: Any, default: str = "-") -> str:
-    if v in (None, "", [], {}):
-        return default
-    return " ".join(str(v).split()) or default
-
-
 def _num(v: Any) -> Optional[float]:
     if v in (None, "", "-", "—") or isinstance(v, bool):
         return None
@@ -76,7 +70,6 @@ def _is_blocked_or_empty(report: Mapping[str, Any]) -> bool:
 
 
 def _pagination_gate(report: Mapping[str, Any]) -> Dict[str, Any]:
-    """Compute sample-size gate and truncation status from pagination + data_hygiene."""
     ds = report.get("data_source") or {}
     pag = ds.get("pagination") or {}
     hyg = ds.get("data_hygiene") or {}
@@ -103,17 +96,17 @@ def _pagination_gate(report: Mapping[str, Any]) -> Dict[str, Any]:
     }
 
 
-def _detail_conf(sample_n: int, gate: Mapping[str, Any], *, is_stats: bool = False, is_l4: bool = False) -> Tuple[str, float]:
-    if is_l4:
-        return "高置信(跨源核验)", 1.0
+def _detail_conf(sample_n: int, gate: Mapping[str, Any], *, is_stats: bool = False, is_deep: bool = False) -> Tuple[str, float]:
+    if is_deep:
+        return "高置信(多维核验)", 1.0
     if is_stats:
         return "高置信(全量统计)", 0.95
     trunc = gate.get("truncated") or []
     if sample_n >= 30:
         return f"中置信(样本{sample_n}条)", 0.85
     if trunc and sample_n > 0:
-        lbl, f, t = trunc[0]
-        return f"样本观察({f}/{t}条，建议--max-pages 5)", 0.68
+        _, f, t = trunc[0]
+        return f"样本观察({f}/{t}条，可扩样复核)", 0.68
     if sample_n > 0:
         return f"样本观察(样本{sample_n}条)", 0.72
     return "线索观察(待补采)", 0.60
@@ -157,7 +150,6 @@ def _apply_conclusions(
     if not findings:
         return report
 
-    # Deduplicate by headline prefix and rank by severity * confidence
     seen: set[str] = set()
     uniq: List[Dict[str, Any]] = []
     for item in sorted(findings, key=lambda x: (-float(x.get("score") or 0), x.get("headline", ""))):
@@ -171,7 +163,6 @@ def _apply_conclusions(
     for idx, item in enumerate(top, 1):
         item["rank"] = idx
 
-    # Store structured conclusions under forensics (never affects quality_report section count)
     core = report.setdefault("core_analysis", {})
     fobj = core.get(forensics_key)
     if isinstance(fobj, dict):
@@ -179,13 +170,11 @@ def _apply_conclusions(
     else:
         report["synthesized_conclusions"] = top
 
-    # 1. Wire executive_summary: preserve leading gap lines, then Top 5 ranked conclusions
     existing_exec = list(report.get("executive_summary") or [])
     gap_lines = [str(x) for x in existing_exec if any(str(x).startswith(p) for p in _GAP_PREFIXES)]
     new_exec = gap_lines + [c["summary_line"] for c in top[:5]]
     report["executive_summary"] = list(dict.fromkeys(new_exec))
 
-    # 2. Wire insights: prepend actionable forensic insights + retain protected compliance insights
     old_insights = [x for x in (report.get("insights") or []) if isinstance(x, Mapping)]
     protected: List[Dict[str, Any]] = []
     other_informative: List[Dict[str, Any]] = []
@@ -207,7 +196,6 @@ def _apply_conclusions(
     ]
     report["insights"] = synth_insights + protected + other_informative[:2]
 
-    # 3. Consolidate boundary disclaimer once in caliber.limit
     caliber = report.get("caliber")
     if isinstance(caliber, dict):
         gate = _pagination_gate(report)
@@ -216,7 +204,7 @@ def _apply_conclusions(
             extra_bits.append(consolidated_limit_note)
         if gate["small_truncated"]:
             lbl, f, t = gate["truncated"][0]
-            gate_txt = f"采样边界提示：{lbl}当前仅采集 {f}/{t} 条，明细级规律标注为「样本观察」，如需全量统计请使用 --max-pages 5 或更高预算。"
+            gate_txt = f"采样边界提示：{lbl}当前采集 {f}/{t} 条，明细规律按样本观察解读，可按需扩大分页采样范围复核。"
             if "采样边界提示" not in str(caliber.get("limit") or ""):
                 extra_bits.append(gate_txt)
         if extra_bits:
@@ -226,17 +214,47 @@ def _apply_conclusions(
 
 
 def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
+    subj = report.get("subject") or {}
     core = report.get("core_analysis") or {}
     f = core.get("tm_forensics") or {}
     gate = _pagination_gate(report)
     out: List[Dict[str, Any]] = []
+
+    if subj.get("mode") == "brand_conflict":
+        sample_n = len(core.get("search_records") or [])
+        conf, cs = _detail_conf(sample_n, gate)
+        for fd in (f.get("findings") or [])[:5]:
+            layer_clean = str(fd.get("layer") or "商标预注册冲突筛查").replace("L3", "").replace("L4", "").strip()
+            out.append(_mk(
+                str(fd.get("risk_level") or "核心发现"), conf, cs, layer_clean,
+                str(fd.get("title") or "-"),
+                str(fd.get("evidence") or "-"),
+                str(fd.get("action") or "对照45类冲突矩阵核查类似群组后再行提交申报"),
+            ))
+        return out
+
+    mmap = {str(m.get("label") or ""): str(m.get("value") or "-") for m in (report.get("metrics") or []) if isinstance(m, Mapping)}
+    tm_tot = _num(mmap.get("商标总数"))
+    tm_val = _num(mmap.get("有效商标"))
+    tm_inv = _num(mmap.get("无效商标"))
+    tm_cls = mmap.get("类别覆盖") or "-"
+    tm_yr = mmap.get("本年度申请") or "-"
+    if tm_tot is not None and tm_tot > 0:
+        valid_rate = f"约 {tm_val / tm_tot * 100:.1f}%" if tm_val is not None else "-"
+        conf, cs = _detail_conf(0, gate, is_stats=True)
+        out.append(_mk(
+            "核心发现", conf, cs, "商标资产规模与45类覆盖广度",
+            f"累计公开商标 {int(tm_tot):,} 件，其中当前有效 {int(tm_val or 0):,} 件（有效率 {valid_rate}）、无效 {int(tm_inv or 0):,} 件，已覆盖 {tm_cls}（本年度新增申请 {tm_yr} 件）",
+            f"45类国际分类全量统计与法律状态分布（本年度申请 {tm_yr} 件）",
+            "重点跟踪即将满十年需续展的核心主标与近期驳回/异议案件，确保持续保护覆盖",
+        ))
 
     missing = list(f.get("missing_defense_classes") or [])
     if missing:
         conf, cs = _detail_conf(0, gate, is_stats=True)
         cls_txt = "、".join(str(x.get("class") if isinstance(x, Mapping) else x) for x in missing[:5])
         out.append(_mk(
-            "中关注", conf, cs, "L3核心防御商标类别缺口",
+            "中关注", conf, cs, "核心防御商标类别缺口",
             f"对照 45 类国际分类矩阵，识别 {len(missing)} 个重点防御类别未覆盖（含：{cls_txt}）",
             "基于企业主营核心类别与周边防御类别（9/35/42类等）空缺扫描",
             "优先评估核心品类的防御性补注与近似商标监控，防止品牌被抢注稀释",
@@ -244,26 +262,27 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
 
     for fd in (f.get("findings") or [])[:2]:
         conf, cs = _detail_conf(0, gate, is_stats=True)
+        layer_clean = str(fd.get("layer") or "商标态势分析").replace("L3", "").replace("L4", "").strip()
         out.append(_mk(
-            str(fd.get("risk_level") or "核心发现"), conf, cs, str(fd.get("layer") or "L3商标态势"),
+            str(fd.get("risk_level") or "核心发现"), conf, cs, layer_clean,
             str(fd.get("title") or "-"),
             str(fd.get("evidence") or "-"),
             str(fd.get("action") or "核查无效/驳回商标成因并跟踪续展临期清单"),
         ))
 
     for cv in (f.get("cross_verifications") or [])[:2]:
-        conf, cs = _detail_conf(0, gate, is_l4=True)
+        conf, cs = _detail_conf(0, gate, is_deep=True)
         out.append(_mk(
-            str(cv.get("关注级别") or "提示参考"), conf, cs, f"L4{cv.get('核验维度', '跨源核验')}",
+            str(cv.get("关注级别") or "提示参考"), conf, cs, f"{cv.get('核验维度', '品牌关联核对')}",
             str(cv.get("核查结果") or "-"),
-            f"来源：{cv.get('来源MCP', '-')}",
-            "将商标布局与企业经营/诉讼记录联动监控，及时应对商标侵权纠纷",
+            "结合公开司法涉诉与品牌经营记录核对",
+            "将商标布局与企业经营及涉诉记录联动监控，及时应对商标侵权纠纷",
         ))
     return out
 
 
 def synthesize_tm_conclusions(report: Dict[str, Any]) -> Dict[str, Any]:
-    """Synthesize top ranked, numbered, confidence-tagged, actionable conclusions from L3+L4 forensics."""
+    """Synthesize top ranked, numbered, confidence-tagged, actionable conclusions."""
     if not isinstance(report, dict) or _is_blocked_or_empty(report):
         return report
     findings = _extract_findings(report)
@@ -273,5 +292,5 @@ def synthesize_tm_conclusions(report: Dict[str, Any]) -> Dict[str, Any]:
         report,
         "tm_forensics",
         findings,
-        consolidated_limit_note="所有口径局限与样本边界已统一收口至本附录，结论严格基于已返回客观数据与标注置信度。",
+        consolidated_limit_note="所有口径局限与样本边界已统一收口至本附录，结论严格基于已获取客观数据与标注置信度。",
     )

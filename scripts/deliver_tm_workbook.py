@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate 4-Sheet Trademark Portfolio & 45-Class Matrix Workbook (.xlsx) for trademark-skill."""
+"""Generate Trademark 45-Class Portfolio & Pre-Registration Conflict Matrix Workbook (.xlsx)."""
 from __future__ import annotations
 
 import math
@@ -18,6 +18,8 @@ _NAVY_FILL = PatternFill("solid", fgColor="FF0B3768")
 _WHITE_FILL = PatternFill("solid", fgColor="FFFFFFFF")
 _ZEBRA_FILL = PatternFill("solid", fgColor="FFF8FBFF")
 _GREEN_FILL = PatternFill("solid", fgColor="FFDCFCE7")
+_RED_FILL = PatternFill("solid", fgColor="FFFEE2E2")
+_AMBER_FILL = PatternFill("solid", fgColor="FFFEF3C7")
 
 _HEADER_FONT = Font(name="PingFang SC", size=10, bold=True, color="FFFFFFFF")
 _TITLE_FONT = Font(name="PingFang SC", size=13, bold=True, color="FF0B3768")
@@ -26,6 +28,8 @@ _BODY_FONT = Font(name="PingFang SC", size=10, color="FF1E293B")
 _BOLD_FONT = Font(name="PingFang SC", size=10, bold=True, color="FF0F172A")
 _MUTED_FONT = Font(name="PingFang SC", size=9, color="FF64748B")
 _GREEN_FONT = Font(name="PingFang SC", size=10, bold=True, color="FF166534")
+_RED_FONT = Font(name="PingFang SC", size=10, bold=True, color="FF991B1B")
+_AMBER_FONT = Font(name="PingFang SC", size=10, bold=True, color="FF92400E")
 
 _THIN = Side(style="thin", color="FFCBD5E1")
 _BORDER = Border(left=_THIN, right=_THIN, top=_THIN, bottom=_THIN)
@@ -79,8 +83,19 @@ def _table(ws, start_row: int, headers: Sequence[str], rows: Sequence[Sequence[A
         max_ln = 1
         for c_i, val in enumerate(row, start=1):
             cell = ws.cell(cur, c_i, val if val not in (None, "") else "-")
-            cell.fill = _GREEN_FILL if (str(val) == "已布局") else (_ZEBRA_FILL if zebra else _WHITE_FILL)
-            cell.font = _GREEN_FONT if (str(val) == "已布局") else (_BOLD_FONT if c_i == 1 else _BODY_FONT)
+            sval = str(val)
+            if sval == "已布局" or sval.startswith("未见冲突"):
+                cell.fill = _GREEN_FILL
+                cell.font = _GREEN_FONT
+            elif sval == "高冲突风险" or sval == "有效阻断":
+                cell.fill = _RED_FILL
+                cell.font = _RED_FONT
+            elif sval == "中冲突风险" or sval == "审查异议中":
+                cell.fill = _AMBER_FILL
+                cell.font = _AMBER_FONT
+            else:
+                cell.fill = _ZEBRA_FILL if zebra else _WHITE_FILL
+                cell.font = _BOLD_FONT if c_i == 1 else _BODY_FONT
             horiz = "center" if c_i in center_cols else ("right" if isinstance(val, (int, float)) else "left")
             cell.alignment = Alignment(horizontal=horiz, vertical="top" if c_i in wrap_cols else "center", wrap_text=(c_i in wrap_cols))
             cell.border = _BORDER
@@ -91,18 +106,132 @@ def _table(ws, start_row: int, headers: Sequence[str], rows: Sequence[Sequence[A
     return cur + 1
 
 
+def _build_brand_conflict_workbook(payload: Mapping[str, Any], model: Mapping[str, Any], output_path: pathlib.Path) -> pathlib.Path:
+    ds = payload.get("data_source") or {}
+    hygiene = ds.get("data_hygiene") if isinstance(ds.get("data_hygiene"), Mapping) else {}
+    forensics = (payload.get("core_analysis") or {}).get("tm_forensics") or {}
+    wb = openpyxl.Workbook()
+
+    # Sheet 1: 品牌预注册冲突总览
+    ws1 = wb.active
+    ws1.title = "品牌预注册冲突总览"
+    hyg_txt = f" | 数据清洗：{hygiene.get('summary_text')}" if hygiene.get("summary_text") else ""
+    r = _banner(
+        ws1, 3,
+        f"「{model.get('brand_keyword')}」· 商标注册前近似冲突筛查总览",
+        f"生成时间：{model['generated_at']} | 高冲突风险类别：{len(model.get('high_risk_classes') or [])}/45{hyg_txt}",
+    )
+    ws1.cell(r, 1, "一、预注册冲突核心指标").font = _SEC_FONT
+    r = _table(ws1, r + 1, ["指标名称", "当前值", "口径说明"], [[k["label"], k["value"], k["hint"]] for k in (model.get("kpis") or [])], [24, 24, 54], wrap_cols={3})
+    findings = [f for f in (forensics.get("findings") or []) if isinstance(f, Mapping)]
+    if findings:
+        ws1.cell(r, 1, "二、冲突筛查研判与应对建议").font = _SEC_FONT
+        r = _table(
+            ws1, r + 1,
+            ["维度", "研判结论与依据", "申报应对建议"],
+            [[f"[{f.get('risk_level')}] {f.get('layer')}", f"{f.get('title')}；{f.get('evidence')}", f.get("action")] for f in findings],
+            [24, 48, 48],
+            wrap_cols={2, 3},
+        )
+    ws1.cell(r, 1, "三、筛查口径与边界说明").font = _SEC_FONT
+    disc_rows = [["口径边界", d, "正式申报前需做类似群组与图形近似复核"] for d in (model.get("disclosures") or [])]
+    _table(ws1, r + 1, ["维度", "说明内容", "提示"], disc_rows, [20, 56, 36], wrap_cols={2, 3})
+    ws1.freeze_panes = "A6"
+
+    # Sheet 2: 45类冲突风险矩阵
+    ws2 = wb.create_sheet("45类冲突风险矩阵")
+    r2 = _banner(
+        ws2, 11,
+        f"「{model.get('brand_keyword')}」· 第 1–45 类尼斯国际分类冲突风险矩阵",
+        f"命中类别 {model.get('covered_count', 0)}/45 类 | 高冲突风险 {len(model.get('high_risk_classes') or [])} 类 | 样本未见冲突 {len(model.get('clear_classes') or [])} 类",
+    )
+    mat_rows = [
+        [
+            m["class_no"],
+            m["class_label"],
+            m["name"],
+            "★拟申报" if m.get("is_target") else "-",
+            m["count"],
+            m["valid_conflicts"],
+            m["pending_conflicts"],
+            m["invalid_hits"],
+            m["exact_valid_hits"],
+            m["conflict_level"],
+            f"参考:{m['register_risk_api']} | {m['top_holders']}",
+        ]
+        for m in (model.get("matrix_45") or [])
+    ]
+    _table(
+        ws2, r2,
+        ["类号", "国际分类", "核心商品/服务群组", "拟申报标记", "样本在先数", "有效阻断", "在审/异议", "已无效", "同名有效", "综合冲突等级", "注册风险参考与主要权利人"],
+        mat_rows,
+        [8, 12, 22, 12, 12, 12, 12, 10, 10, 18, 40],
+        wrap_cols={11},
+        center_cols={1, 2, 4, 5, 6, 7, 8, 9, 10},
+    )
+    ws2.freeze_panes = "A5"
+
+    # Sheet 3: 在先权利人与状态分布
+    ws3 = wb.create_sheet("在先权利人与状态分布")
+    r3 = _banner(ws3, 7, f"「{model.get('brand_keyword')}」· 主要在先权利人排行与法律状态构成", "按有效阻断件数降序排列")
+    ws3.cell(r3, 1, "一、主要在先权利人排行").font = _SEC_FONT
+    r3 = _table(
+        ws3, r3 + 1,
+        ["在先权利人", "样本总数", "有效阻断", "在审/异议", "已无效", "覆盖类别数", "涉及尼斯分类"],
+        [[h["holder"], h["total"], h["valid"], h["pending"], h["invalid"], h["class_count"], h["classes_display"]] for h in (model.get("top_holders") or [])],
+        [34, 12, 12, 12, 12, 12, 28],
+        wrap_cols={1, 7},
+        center_cols={2, 3, 4, 5, 6},
+        empty_msg="当前样本未识别在先权利人。",
+    )
+    ws3.cell(r3, 1, "二、冲突效力分桶与原始法律状态分布").font = _SEC_FONT
+    st_rows = [[s["status"], s["count"], "商标法律状态样本统计", "", "", "", ""] for s in (model.get("status_rows") or [])]
+    _table(ws3, r3 + 1, ["商标状态", "样本件数", "说明", "", "", "", ""], st_rows, [28, 14, 34, 10, 10, 10, 10], center_cols={2})
+    ws3.freeze_panes = "A5"
+
+    # Sheet 4: 在先近似商标明细
+    ws4 = wb.create_sheet("在先近似商标明细")
+    records = list(model.get("records") or [])
+    r4 = _banner(ws4, 10, f"「{model.get('brand_keyword')}」· 在先相同/近似商标冲突明细", f"共落盘 {len(records)} 件在先商标样本")
+    _table(
+        ws4, r4,
+        ["商标名称", "匹配度", "申请号", "国际分类", "申请日期", "注册日期", "商标状态", "冲突判定", "在先申请人", "商品/服务项"],
+        [
+            [
+                rec.get("商标名称"), rec.get("匹配度"), rec.get("申请号"), rec.get("国际分类"),
+                rec.get("申请日期"), rec.get("注册日期"), rec.get("商标状态"), rec.get("冲突判定"),
+                rec.get("申请人"), rec.get("商品服务项"),
+            ]
+            for rec in records
+        ],
+        [20, 12, 14, 10, 13, 13, 16, 13, 28, 34],
+        wrap_cols={1, 9, 10},
+        center_cols={2, 3, 4, 5, 6, 7, 8},
+        empty_msg="当前检索条件未返回在先相同/近似商标记录。",
+    )
+    ws4.freeze_panes = "A5"
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(output_path)
+    return output_path
+
+
 def build_tm_workbook(payload: Mapping[str, Any], output_path: str | pathlib.Path) -> pathlib.Path:
-    """Write Trademark 45-Class Portfolio & Forensic Verification Workbook (.xlsx)."""
+    """Write Trademark 45-Class Portfolio or Pre-Registration Conflict Matrix Workbook (.xlsx)."""
+    out = pathlib.Path(output_path)
     core = payload.get("core_analysis") or {}
     ds = payload.get("data_source") or {}
+    model = core.get("tm_matrix") or build_tm_matrix_model(
+        payload, dry_run=bool(ds.get("dry_run"))
+    )
+    if model.get("mode") == "brand_conflict":
+        return _build_brand_conflict_workbook(payload, model, out)
+
     enabled = ds.get("enabled_modules") if isinstance(ds.get("enabled_modules"), Mapping) else {}
     ext_on = bool(enabled.get("extended_enabled", True))
     deep_on = bool(enabled.get("deep_probe_enabled", False))
     hygiene = ds.get("data_hygiene") if isinstance(ds.get("data_hygiene"), Mapping) else {}
     forensics = core.get("tm_forensics") if isinstance(core.get("tm_forensics"), Mapping) else {}
-    model = core.get("tm_matrix") or build_tm_matrix_model(
-        payload, dry_run=bool(ds.get("dry_run"))
-    )
     wb = openpyxl.Workbook()
 
     # Sheet 1: 商标资产总览
@@ -123,7 +252,7 @@ def build_tm_workbook(payload: Mapping[str, Any], output_path: str | pathlib.Pat
     r2 = _banner(ws2, 5, f"{model['subject_name']} · 第 1-45 类尼斯国际分类覆盘矩阵", f"已覆盖类别：{model['covered_count']} / 45 类 | 其他/未分类桶单列：{model['unclassified_count']} 件")
     mat_rows = [[c["class_no"], c["class_label"], c["name"], c["count"], c["status"]] for c in model["matrix_45"]]
     if model["unclassified_count"]:
-        mat_rows.append(["-", "其他/未分类", "上游未映射具体分类桶", model["unclassified_count"], "未归类桶"])
+        mat_rows.append(["-", "其他/未分类", "未映射具体分类桶", model["unclassified_count"], "未归类桶"])
     _table(ws2, r2, ["类号", "国际分类", "核心商品/服务群组", "已布局件数", "覆盖状态"], mat_rows, [10, 14, 34, 16, 18], center_cols={1, 2, 5})
     ws2.freeze_panes = "A5"
 
@@ -136,7 +265,7 @@ def build_tm_workbook(payload: Mapping[str, Any], output_path: str | pathlib.Pat
     _table(ws3, r3 + 1, ["商标状态", "数量", "说明"], [[s["status"], s["count"], "商标统计状态分布"] for s in model["status_rows"]], [26, 16, 40])
     ws3.freeze_panes = "A5"
 
-    # Sheet 4: 商标明细（启用扩展时展示近似冲突，关闭 --basic-only 时彻底隐藏扩展板块）
+    # Sheet 4: 商标明细
     ws4 = wb.create_sheet("商标明细与近似检索" if ext_on else "商标申请明细")
     sub4 = (
         f"样本明细 {len(model['records'])} 条 | 扩展近似冲突 {len(model['conflicts'])} 条"
@@ -163,32 +292,31 @@ def build_tm_workbook(payload: Mapping[str, Any], output_path: str | pathlib.Pat
         )
     ws4.freeze_panes = "A5"
 
-    # Sheet 5: 商标深度防御研判（L4 仅在 deep_probe_enabled=True 时呈现，关闭则零空壳隐藏）
+    # Sheet 5: 商标深度防御研判
     findings = [f for f in (forensics.get("findings") or []) if isinstance(f, Mapping)]
     cross_rows = [c for c in (forensics.get("cross_verifications") or []) if isinstance(c, Mapping)] if deep_on else []
     if findings or cross_rows:
         ws5 = wb.create_sheet("商标深度防御与核验" if deep_on else "商标深度防御研判")
-        r5 = _banner(ws5, 5, f"{model['subject_name']} · 商标防御缺口与风险穿透", "基于清洗后明细计算防御类别缺口与失效结构" + ("，并联动风控/经营核验" if deep_on else ""))
+        r5 = _banner(ws5, 5, f"{model['subject_name']} · 商标防御缺口与风险穿透", "基于清洗后明细计算防御类别缺口与失效结构" + ("，并联动涉诉/经营核验" if deep_on else ""))
         ws5.cell(r5, 1, "核心防御与风险研判信号").font = _SEC_FONT
         r5 = _table(
             ws5, r5 + 1,
-            ["层级", "研判主题", "关注级别", "客观事实依据", "排查与防护建议"],
+            ["维度", "研判主题", "关注级别", "客观事实依据", "排查与防护建议"],
             [[f.get("layer"), f.get("title"), f.get("risk_level"), f.get("evidence"), f.get("action")] for f in findings],
             [16, 26, 12, 46, 44],
             wrap_cols={2, 4, 5}, center_cols={1, 3},
         )
         if deep_on and cross_rows:
-            ws5.cell(r5, 1, "维权涉诉与经营品牌交叉对齐").font = _SEC_FONT
+            ws5.cell(r5, 1, "维权涉诉与经营品牌对齐").font = _SEC_FONT
             _table(
                 ws5, r5 + 1,
                 ["核验维度", "数据来源", "核查结果", "关注级别"],
-                [[c.get("核验维度"), c.get("来源MCP"), c.get("核查结果"), c.get("关注级别")] for c in cross_rows],
+                [[c.get("核验维度"), c.get("来源") or c.get("来源MCP"), c.get("核查结果"), c.get("关注级别")] for c in cross_rows],
                 [28, 28, 52, 14],
                 wrap_cols={1, 3}, center_cols={4},
             )
         ws5.freeze_panes = "A5"
 
-    out = pathlib.Path(output_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     wb.save(out)
     return out

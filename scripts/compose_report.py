@@ -72,7 +72,7 @@ def _safe_filename(name: str) -> str:
 
 
 def generate_deliverables(payload: Dict[str, Any], out_dir: pathlib.Path) -> List[Dict[str, str]]:
-    """Produce 4-Sheet Trademark Workbook (.xlsx) & 45-Class Matrix HTML."""
+    """Produce Trademark Workbook (.xlsx) & 45-Class Matrix HTML (Enterprise & Brand Conflict modes)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     subject = payload.get("subject") or {}
     core = payload.setdefault("core_analysis", {})
@@ -80,14 +80,23 @@ def generate_deliverables(payload: Dict[str, Any], out_dir: pathlib.Path) -> Lis
         core["tm_matrix"] = build_tm_matrix_model(
             payload, dry_run=bool((payload.get("data_source") or {}).get("dry_run"))
         )
-    safe_name = _safe_filename(str(subject.get("enterprise") or subject.get("match_raw") or "目标企业"))
-    xlsx_path = out_dir / f"商标资产与45类矩阵台账_{safe_name}.xlsx"
-    html_path = out_dir / f"商标45类防线与冲突看板_{safe_name}.html"
+    is_conflict = subject.get("mode") == "brand_conflict"
+    safe_name = _safe_filename(str(subject.get("enterprise") or subject.get("keywords") or subject.get("match_raw") or ("品牌预注册筛查" if is_conflict else "目标企业")))
+    if is_conflict:
+        xlsx_path = out_dir / f"商标预注册45类冲突矩阵_{safe_name}.xlsx"
+        html_path = out_dir / f"商标预注册冲突筛查看板_{safe_name}.html"
+        xlsx_title = "商标注册前45类冲突矩阵台账（Excel）"
+        html_title = "商标注册前45类近似冲突筛查看板（HTML）"
+    else:
+        xlsx_path = out_dir / f"商标资产与45类矩阵台账_{safe_name}.xlsx"
+        html_path = out_dir / f"商标45类防线与冲突看板_{safe_name}.html"
+        xlsx_title = "商标资产与45类分类矩阵台账（Excel）"
+        html_title = "商标45类防线矩阵与近似冲突看板（HTML）"
     build_tm_workbook(payload, xlsx_path)
     write_tm_matrix_html(payload, html_path)
     deliverables = [
-        {"kind": "xlsx", "title": "商标资产与45类分类矩阵台账（4-Sheet Excel）", "path": str(xlsx_path)},
-        {"kind": "matrix_html", "title": "商标45类防线矩阵与近似冲突看板（HTML）", "path": str(html_path)},
+        {"kind": "xlsx", "title": xlsx_title, "path": str(xlsx_path)},
+        {"kind": "matrix_html", "title": html_title, "path": str(html_path)},
     ]
     payload["deliverables"] = deliverables
     return deliverables
@@ -851,6 +860,284 @@ def apply_content_review(report: Mapping[str, Any]) -> Dict[str, Any]:
     return out
 
 
+def _parse_nice_class_arg(raw: Optional[str]) -> List[int]:
+    if not raw:
+        return []
+    out: List[int] = []
+    for m in _re.finditer(r"\d{1,2}", str(raw)):
+        no = int(m.group(0))
+        if 1 <= no <= 45 and no not in out:
+            out.append(no)
+    return sorted(out)
+
+
+def _format_service_items(raw_items: Any) -> str:
+    if not isinstance(raw_items, list):
+        return "-"
+    parts: List[str] = []
+    for it in raw_items[:4]:
+        if isinstance(it, Mapping):
+            det = _text(it.get("detail"))
+            grp = _text(it.get("similarGroup"))
+            if det:
+                parts.append(f"{det}({grp})" if grp else det)
+        elif it:
+            parts.append(_text(it))
+    return "、".join(parts) or "-"
+
+
+def _assemble_brand_conflict_report(
+    *,
+    brand_keyword: str,
+    target_classes: List[int],
+    tm_status: Optional[str],
+    search_payload: Dict[str, Any],
+    reg_risk_payload: Optional[Dict[str, Any]],
+    data_hygiene: Dict[str, Any],
+    dry_run: bool,
+) -> Dict[str, Any]:
+    from tm_matrix_model import classify_tm_conflict_bucket
+
+    kw = brand_keyword.strip()
+    cls_tag = f"·第{'/'.join(str(c) for c in target_classes[:4])}类" if target_classes else ""
+    query_label = f"{kw}{cls_tag}"
+    total_matches = _int(_safe_total(search_payload))
+
+    kw_norm = kw.lower()
+    search_rows: List[Dict[str, Any]] = []
+    for item in _first_list(search_payload):
+        if not isinstance(item, dict) or not _has_evidence(item):
+            continue
+        tm_name = _text(item.get("tmName")) or "-"
+        cls_raw = _text(item.get("tmSingleInternationalClass") or item.get("internationalClass")) or "-"
+        if cls_raw == "-" and isinstance(item.get("tmServiceContents"), list) and item["tmServiceContents"]:
+            first_svc = item["tmServiceContents"][0]
+            if isinstance(first_svc, Mapping):
+                cls_raw = _text(first_svc.get("internationalClass")) or "-"
+        st = _text(item.get("tmStatus")) or "-"
+        match_lbl = "精确同名" if tm_name.strip().lower() == kw_norm else "包含/近似"
+        search_rows.append({
+            "商标名称": tm_name,
+            "匹配度": match_lbl,
+            "申请号": _text(item.get("tmRegNum")) or "-",
+            "申请人": _text(item.get("tmCompanyName")) or "-",
+            "国际分类": cls_raw,
+            "申请日期": _text(item.get("tmApplicationTime")) or "-",
+            "注册日期": _text(item.get("tmRegTime")) or "-",
+            "商标状态": st,
+            "冲突判定": classify_tm_conflict_bucket(st),
+            "商品服务项": _format_service_items(item.get("tmServiceContents")),
+            "代理机构": _text(item.get("tmAgentName")) or "-",
+        })
+
+    subject = {
+        "mode": "brand_conflict",
+        "enterprise": query_label,
+        "keywords": query_label,
+        "brand_keyword": kw,
+        "matchKeyword": kw,
+        "keywordType": "brand_conflict",
+        "match_raw": query_label,
+        "target_classes": target_classes,
+        "tmStatus": tm_status,
+        "total_matches": total_matches if total_matches is not None else len(search_rows),
+        "resolved": True,
+        "resolve_reason": "商标注册前近似冲突筛查模式",
+    }
+
+    gen_at = dt.datetime.now().astimezone().isoformat(timespec="seconds")
+    core: Dict[str, Any] = {
+        "sections": [
+            {"key": "class_density_rows", "title": "45类在先注册密度", "kind": "bar"},
+            {"key": "status_stat", "title": "冲突商标状态分布", "kind": "pie"},
+            {"key": "top_holders", "title": "主要在先权利人排行", "kind": "bar"},
+            {"key": "search_records", "title": "在先相同/近似商标明细", "kind": "table"},
+        ],
+        "profile_overview": {},
+        "apply_trend": [],
+        "reg_trend": [],
+        "status_stat": [],
+        "type_stat": [],
+        "search_records": search_rows,
+        "tm_register_search_ext": reg_risk_payload if isinstance(reg_risk_payload, dict) else {},
+    }
+
+    temp_payload = {
+        "subject": subject,
+        "core_analysis": core,
+        "metrics": [],
+        "insights": [],
+        "data_source": {"generated_at": gen_at, "dry_run": dry_run},
+    }
+    tm_model = build_tm_matrix_model(temp_payload, dry_run=dry_run)
+    core["tm_matrix"] = tm_model
+    core["class_density_rows"] = tm_model.get("class_density_rows") or []
+    core["top_holders"] = tm_model.get("top_holders") or []
+    core["status_stat"] = [
+        {"名称/类别/年份": r["status"], "数量": str(r["count"])}
+        for r in (tm_model.get("status_rows") or [])
+    ]
+    core["type_stat"] = [
+        {"名称/类别/年份": r["tm_class"], "数量": str(r["count"])}
+        for r in (tm_model.get("class_density_rows") or [])
+    ]
+    core["tm_forensics"] = analyze_tm_forensics(
+        core, cross_probe=None, deep_probe_enabled=False, extended_enabled=True
+    )
+
+    cstats = tm_model.get("conflict_stats") or {}
+    metrics = list(tm_model.get("kpis") or [])
+    quality_report = _content_quality_report(core)
+
+    tot_disp = int(cstats.get("total_matches") or len(search_rows))
+    target_desc = f"（重点核查第 {'/'.join(str(c) for c in target_classes)} 类）" if target_classes else "（全 45 类扫描）"
+    abstract = (
+        f"本报告围绕拟注册品牌字号「{kw}」开展商标注册前近似冲突筛查{target_desc}，"
+        f"在先同名/近似检索匹配总量 {tot_disp:,} 件，本次纳入分析样本 {len(search_rows)} 件，"
+        f"其中有效阻断 {cstats.get('valid_total', 0)} 件（完全同名有效 {cstats.get('exact_valid_total', 0)} 件）、"
+        f"在审/异议 {cstats.get('pending_total', 0)} 件、已无效历史 {cstats.get('invalid_total', 0)} 件，"
+        f"识别高冲突风险尼斯分类 {cstats.get('high_risk_class_count', 0)} 类。"
+    )
+    products_used = [
+        {"name": "商标注册近似风险检索", "product_id": "66c702b725f04ab44cd24cad"},
+        {"name": "商标名称在先检索", "product_id": "66b485eadaf8c77fb249a3cc"},
+    ]
+    report: Dict[str, Any] = {
+        "report_type": REPORT_TYPE,
+        "title": f"{query_label} · 商标注册前近似冲突筛查报告",
+        "banner": REPORT_BANNER,
+        "subject": subject,
+        "abstract": abstract,
+        "summary": abstract,
+        "executive_summary": [abstract],
+        "metrics": metrics,
+        "caliber": {
+            "match_target": query_label,
+            "match_type": f"按商标名称关键词「{kw}」检索在先相同/近似商标并结合注册风险接口分 45 类评估",
+            "data_scope": f"45 类尼斯国际分类在先冲突密度矩阵、有效/在审/无效状态结构、主要在先权利人排行及在先近似明细（匹配总量 {tot_disp:,} 件，本次分析 {len(search_rows)} 件）",
+            "products": [p["name"] for p in products_used],
+            "limit": "冲突等级按已检索样本中的有效同名/近似商标数量综合判定，样本未见冲突不代表全库零近似；正式申报前仍需结合四位类似群组、读音字形及图形要素复核。",
+        },
+        "core_analysis": core,
+        "representative_records": search_rows[:20],
+        "insights": [],
+        "data_source": {
+            "mcp_server": "trademark-mcp-server",
+            "products": products_used,
+            "generated_at": gen_at,
+            "dry_run": dry_run,
+            "quality_report": quality_report,
+            "data_hygiene": data_hygiene,
+            "enabled_modules": {
+                "mode": "brand_conflict",
+                "extended_enabled": True,
+                "deep_probe_enabled": False,
+            },
+        },
+    }
+    report = attach_pagination(report, {"在先近似商标检索": search_payload})
+    return synthesize_tm_conclusions(report)
+
+
+def build_brand_conflict_dry_run_payload(
+    brand_keyword: str,
+    *,
+    nice_class: Optional[str] = None,
+    tm_status: Optional[str] = None,
+) -> Dict[str, Any]:
+    kw = (brand_keyword or "星途").strip()
+    target_classes = _parse_nice_class_arg(nice_class)
+    c0 = target_classes[0] if target_classes else 9
+    c1 = target_classes[1] if len(target_classes) > 1 else 35
+    sample_items = [
+        {"tmName": kw, "tmRegNum": "68910001", "tmCompanyName": "示例先导科技有限公司", "tmSingleInternationalClass": f"{c0:02d}", "tmApplicationTime": "2022-05-10", "tmRegTime": "2023-04-21", "tmStatus": "商标已注册", "tmAgentName": "示例知识产权代理有限公司", "tmServiceContents": [{"detail": "计算机软件", "similarGroup": f"{c0:02d}01"}]},
+        {"tmName": f"{kw}智行", "tmRegNum": "71200002", "tmCompanyName": "示例先导科技有限公司", "tmSingleInternationalClass": f"{c0:02d}", "tmApplicationTime": "2023-08-14", "tmRegTime": "2024-07-01", "tmStatus": "商标已注册", "tmAgentName": "示例知识产权代理有限公司", "tmServiceContents": [{"detail": "智能硬件", "similarGroup": f"{c0:02d}01"}]},
+        {"tmName": kw, "tmRegNum": "75300003", "tmCompanyName": "示例商贸集团有限公司", "tmSingleInternationalClass": f"{c1:02d}", "tmApplicationTime": "2024-02-19", "tmRegTime": "", "tmStatus": "等待实质审查", "tmAgentName": "示例商标事务所", "tmServiceContents": [{"detail": "广告宣传", "similarGroup": f"{c1:02d}01"}]},
+        {"tmName": f"{kw}云", "tmRegNum": "55100004", "tmCompanyName": "示例信息服务有限公司", "tmSingleInternationalClass": "42", "tmApplicationTime": "2020-11-03", "tmRegTime": "", "tmStatus": "商标无效", "tmAgentName": "示例代理所", "tmServiceContents": [{"detail": "软件即服务", "similarGroup": "4220"}]},
+    ]
+    raw_search = {"total": 4, "resultList": sample_items}
+    reg_payload = {"items": [{"tmSingleInternationalClass": str(c), "registerRisk": "中风险" if c == c0 else "低风险"} for c in (target_classes or [c0, c1, 42])]}
+    cleaned, aud = clean_tm_payload(raw_search, dataset="在先近似商标检索(样例)")
+    return _assemble_brand_conflict_report(
+        brand_keyword=kw,
+        target_classes=target_classes,
+        tm_status=tm_status,
+        search_payload=cleaned if isinstance(cleaned, dict) else raw_search,
+        reg_risk_payload=reg_payload,
+        data_hygiene=summarize_hygiene([aud]),
+        dry_run=True,
+    )
+
+
+@paid_call_scope
+def build_brand_conflict_payload(
+    brand_keyword: str,
+    *,
+    nice_class: Optional[str] = None,
+    tm_status: Optional[str] = None,
+    page_size: int = 50,
+    max_pages: int = 1,
+) -> Dict[str, Any]:
+    """Brand Pre-Registration Conflict Screening Mode (single-MCP closed loop on trademark-mcp-server)."""
+    if isinstance(max_pages, bool) or not isinstance(max_pages, int) or max_pages < 1:
+        raise ValueError("max_pages 必须为正整数")
+    kw = (brand_keyword or "").strip()
+    target_classes = _parse_nice_class_arg(nice_class)
+    ps = min(max(page_size or 50, 1), 50)
+
+    search_args: Dict[str, Any] = {
+        "matchKeyword": kw,
+        "keywordType": "商标名称",
+        "pageIndex": 1,
+        "pageSize": ps,
+    }
+    if tm_status:
+        search_args["tmStatus"] = tm_status
+    search_raw = _collect_detail_pages(T_SEARCH, search_args, max_pages)
+    search_clean, search_aud = clean_tm_payload(
+        search_raw,
+        dataset="在先近似商标检索",
+        key_fields=("tmRegNum", "tmSingleInternationalClass", "internationalClass", "tmName", "tmCompanyName", "tmApplicationTime"),
+    )
+    hygiene_audits = [search_aud]
+
+    # Build comma-separated Nice class list for trademark_bigdata_register_search
+    reg_classes: List[int] = list(target_classes)
+    for item in _first_list(search_clean):
+        if isinstance(item, Mapping):
+            m = _re.search(r"(\d{1,2})", str(item.get("tmSingleInternationalClass") or item.get("internationalClass") or ""))
+            if m:
+                cno = int(m.group(1))
+                if 1 <= cno <= 45 and cno not in reg_classes:
+                    reg_classes.append(cno)
+        if len(reg_classes) >= 12:
+            break
+    for default_c in (9, 35, 42, 7, 25, 30, 41, 43):
+        if len(reg_classes) >= 12:
+            break
+        if default_c not in reg_classes:
+            reg_classes.append(default_c)
+
+    reg_risk_raw: Optional[Dict[str, Any]] = None
+    if reg_classes:
+        rr = _safe_call(T_REGISTER_SEARCH, {
+            "matchKeyword": kw,
+            "trademarkType": ",".join(str(c) for c in reg_classes[:15]),
+        })
+        if isinstance(rr, dict) and not _is_api_error(rr):
+            reg_risk_raw = rr
+
+    return _assemble_brand_conflict_report(
+        brand_keyword=kw,
+        target_classes=target_classes,
+        tm_status=tm_status,
+        search_payload=search_clean if isinstance(search_clean, dict) else {"total": 0, "resultList": []},
+        reg_risk_payload=reg_risk_raw,
+        data_hygiene=summarize_hygiene(hygiene_audits),
+        dry_run=False,
+    )
+
+
 @paid_call_scope
 def build_payload(
     raw: str,
@@ -929,7 +1216,8 @@ def build_payload(
         "extended_enabled": bool(include_extended),
         "deep_probe_enabled": bool(deep_probe),
     }
-    return attach_pagination(report, {"商标检索明细": search})
+    report = attach_pagination(report, {"商标检索明细": search})
+    return synthesize_tm_conclusions(report)
 
 
 # --------------------------------------------------------------------------- #
@@ -938,30 +1226,52 @@ def build_payload(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Compose a trademark big-data report via the trademark MCP.")
-    parser.add_argument("--enterprise", required=True, help="企业全称或关键词（关键词将自动模糊补全）")
+    parser.add_argument("--enterprise", default=None, help="企业全称或关键词（企业模式；提供 --brand-keyword 时可省略）")
+    parser.add_argument("--brand-keyword", default=None, help="拟注册品牌/商标字号关键词（提供后进入商标注册前近似冲突筛查模式）")
+    parser.add_argument("--nice-class", default=None, help="拟申报尼斯国际分类号（如 9 或 9,35,42；留空则全45类扫描）")
     parser.add_argument("--keyword-type", default="name", help="主体类型：name/nameId/regNumber/socialCreditCode")
     parser.add_argument("--tm-status", default=None, help="可选商标状态过滤（如 商标已注册 / 商标申请中 / 初审公告 等）")
-    parser.add_argument("--page-size", type=int, default=10, help="商标检索明细分页大小（最多 50）")
-    parser.add_argument("--max-pages", type=int, default=1, help="商标检索明细最多查询页数（正整数，默认 1 页；按报告结论需要先计划预算再显式扩大）")
-    parser.add_argument("--dry-run", action="store_true", help="不调用真实 MCP，使用样例数据组装报告骨架")
+    parser.add_argument("--page-size", type=int, default=None, help="商标检索明细分页大小（最多 50；企业模式默认 10，冲突筛查模式默认 50）")
+    parser.add_argument("--max-pages", type=int, default=1, help="商标检索明细最多查询页数（正整数，默认 1 页）")
+    parser.add_argument("--dry-run", action="store_true", help="不调用真实服务，使用样例数据组装报告骨架")
     parser.add_argument("--output", help="输出 JSON 路径；省略则打印到 stdout")
     parser.add_argument("--report-output", help="同时输出 HTML 报告（.html）与 Markdown 报告（.md）")
     parser.add_argument("--pdf-output", help="额外输出 PDF 报告（.pdf）；需要 Playwright + Chromium")
-    parser.add_argument("--basic-only", action="store_true", help="仅调用基础商标工具，不探测商标详情与注册近似检索扩展接口（交付物中直接隐藏扩展板块）")
-    parser.add_argument("--probe-top", type=int, default=10, help="L4跨风控与经营品牌穿透上限（默认10）")
-    parser.add_argument("--no-deep-probe", action="store_true", help="关闭L4跨风控涉诉与经营品牌对齐穿透（交付物中直接隐藏L4板块）")
+    parser.add_argument("--basic-only", action="store_true", help="仅调用基础商标工具，不探测商标详情与注册近似检索扩展接口")
+    parser.add_argument("--probe-top", type=int, default=10, help="涉诉维权与经营品牌对齐核查上限（默认 10）")
+    parser.add_argument("--no-deep-probe", action="store_true", help="关闭涉诉维权与经营品牌对齐核查")
     parser.add_argument("--no-deliverables", action="store_true", help="跳过生成商标 Excel 与 45 类矩阵看板 HTML")
     args = parser.parse_args()
 
     if args.max_pages < 1:
         parser.error("--max-pages 必须为正整数")
+
+    conflict_mode = bool(args.brand_keyword) and not args.enterprise
+    if not conflict_mode and not args.enterprise:
+        parser.error("请提供 --enterprise（企业商标分析）或 --brand-keyword（商标注册前近似冲突筛查模式）")
+
     ext_on = not args.basic_only
     deep_on = not args.no_deep_probe
-    if args.dry_run:
+    resolved_ps = args.page_size if args.page_size is not None else (50 if conflict_mode else 10)
+
+    if conflict_mode:
+        if args.dry_run:
+            payload = build_brand_conflict_dry_run_payload(
+                args.brand_keyword, nice_class=args.nice_class, tm_status=args.tm_status,
+            )
+        else:
+            payload = build_brand_conflict_payload(
+                args.brand_keyword,
+                nice_class=args.nice_class,
+                tm_status=args.tm_status,
+                page_size=resolved_ps,
+                max_pages=args.max_pages,
+            )
+    elif args.dry_run:
         payload = build_dry_run_payload(args.enterprise, args.keyword_type, include_extended=ext_on, deep_probe=deep_on)
     else:
         payload = build_payload(
-            args.enterprise, args.keyword_type, args.tm_status, args.page_size, args.max_pages,
+            args.enterprise, args.keyword_type, args.tm_status, resolved_ps, args.max_pages,
             include_extended=ext_on, deep_probe=deep_on, probe_top=max(0, args.probe_top),
         )
 
