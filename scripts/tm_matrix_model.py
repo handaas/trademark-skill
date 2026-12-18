@@ -372,21 +372,60 @@ def build_tm_matrix_model(payload: Mapping[str, Any], *, dry_run: bool = False) 
         else:
             unclassified_count += cnt
 
+    # Also incorporate full 45-class coverage from profile_overview["涵盖类别"] (tmTypeList) & sample records
+    profile_covered_classes: set[int] = set()
+    cov_raw = profile.get("涵盖类别")
+    if isinstance(cov_raw, str) and cov_raw.strip():
+        for tok in re.split(r"[、,，;；]+", cov_raw):
+            cno = _parse_class_no(tok)
+            if cno is not None:
+                profile_covered_classes.add(cno)
+    elif isinstance(cov_raw, list):
+        for tok in cov_raw:
+            cno = _parse_class_no(tok)
+            if cno is not None:
+                profile_covered_classes.add(cno)
+
+    sample_class_counts: Dict[int, int] = {}
+    for rec in records:
+        cno = _parse_class_no(rec.get("国际分类"))
+        if cno is not None:
+            sample_class_counts[cno] = sample_class_counts.get(cno, 0) + 1
+
     matrix_45: List[Dict[str, Any]] = []
     for no in range(1, 46):
-        cnt = class_counts.get(no, 0)
+        exact_cnt = class_counts.get(no, 0)
+        samp_cnt = sample_class_counts.get(no, 0)
+        in_profile = no in profile_covered_classes
+        if exact_cnt > 0:
+            covered = True
+            count_val = exact_cnt
+            count_exact = True
+            status_str = "已布局"
+        elif in_profile or samp_cnt > 0:
+            covered = True
+            count_val = samp_cnt
+            count_exact = False
+            status_str = "已布局(归入其他统计)"
+        else:
+            covered = False
+            count_val = 0
+            count_exact = True
+            status_str = "未布局(空白)"
         matrix_45.append({
             "class_no": no,
             "class_label": f"第{no}类",
             "name": NICE_CLASSES[no],
-            "count": cnt,
-            "covered": cnt > 0,
-            "status": "已布局" if cnt > 0 else "未布局(空白)",
+            "count": count_val,
+            "count_exact": count_exact,
+            "sample_count": samp_cnt,
+            "covered": covered,
+            "status": status_str,
         })
 
     covered_cnt = sum(1 for c in matrix_45 if c["covered"])
     core_defense_classes = [9, 35, 38, 41, 42, 45]
-    missing_core = [f"第{n}类({NICE_CLASSES[n]})" for n in core_defense_classes if class_counts.get(n, 0) == 0]
+    missing_core = [f"第{n}类({NICE_CLASSES[n]})" for n in core_defense_classes if not matrix_45[n - 1]["covered"]]
 
     app_map = {_text(r.get("名称/类别/年份")): _num(r.get("数量")) for r in apply_trend}
     reg_map = {_text(r.get("名称/类别/年份")): _num(r.get("数量")) for r in reg_trend}

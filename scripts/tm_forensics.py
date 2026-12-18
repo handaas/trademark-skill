@@ -2,6 +2,7 @@
 """Trademark defensive-gap, pre-registration conflict screening & dispute forensics for trademark-skill."""
 from __future__ import annotations
 
+import re
 from collections import Counter
 from typing import Any, Dict, List, Mapping, Optional
 
@@ -12,6 +13,19 @@ _DEFENSE_CLASSES = [
     (7, "第7类", "机械设备/工业自动化"),
     (41, "第41类", "教育培训/文娱服务"),
 ]
+
+
+def _parse_nice_no(label: Any) -> Optional[int]:
+    s = str(label or "").strip()
+    if not s or "其他" in s or "未分类" in s:
+        return None
+    m = re.search(r"(?:第\s*)?0?(\d{1,2})(?:\s*[-类\s]|$)", s)
+    if not m:
+        m = re.search(r"第?\s*0?(\d{1,2})\s*类?", s)
+    if not m:
+        return None
+    no = int(m.group(1))
+    return no if 1 <= no <= 45 else None
 
 
 def _f(v: Any) -> Optional[float]:
@@ -148,18 +162,28 @@ def analyze_tm_forensics(
 
     # 1. Core defensive class gap check
     present_cls: set[int] = set()
+    for cell in (tm_mat.get("matrix_45") or []):
+        if isinstance(cell, Mapping) and cell.get("covered") and cell.get("class_no"):
+            try:
+                present_cls.add(int(cell["class_no"]))
+            except (TypeError, ValueError):
+                pass
     for row in type_stat:
-        lbl = str(row.get("名称/类别/年份") or "")
-        for cno, clbl, _ in _DEFENSE_CLASSES:
-            if clbl in lbl or f"0{cno}类" in lbl or f"第{cno}类" in lbl:
-                present_cls.add(cno)
+        cno = _parse_nice_no(row.get("名称/类别/年份"))
+        if cno is not None:
+            present_cls.add(cno)
     for rec in records:
-        cls_s = str(rec.get("国际分类") or "")
-        for cno, clbl, _ in _DEFENSE_CLASSES:
-            if clbl in cls_s or cls_s.strip() == str(cno) or cls_s.strip() == f"0{cno}":
-                present_cls.add(cno)
-    for cno, clbl, _ in _DEFENSE_CLASSES:
-        if clbl in covered_text or f"第{cno}类" in covered_text:
+        cno = _parse_nice_no(rec.get("国际分类"))
+        if cno is not None:
+            present_cls.add(cno)
+    cov_raw = prof.get("涵盖类别")
+    if isinstance(cov_raw, list):
+        cov_tokens = cov_raw
+    else:
+        cov_tokens = re.split(r"[、,，;；]+", covered_text) if covered_text.strip() else []
+    for tok in cov_tokens:
+        cno = _parse_nice_no(tok)
+        if cno is not None:
             present_cls.add(cno)
 
     missing_def = [f"{clbl}({desc})" for cno, clbl, desc in _DEFENSE_CLASSES if cno not in present_cls]
@@ -170,6 +194,14 @@ def analyze_tm_forensics(
             "risk_level": "中关注" if len(missing_def) >= 3 else "提示参考",
             "evidence": f"在 5 项高发防御类别（第9/35/42/7/41类）中，当前口径下未见布局：{', '.join(missing_def[:4])}。",
             "action": "结合主营产品与线上渠道形态，优先补齐第9类（软件/硬件）、第35类（电商/广告）及第42类（技术服务）防御注册，防范抢注。",
+        })
+    elif total_tm and total_tm > 0 and len(present_cls) >= 40:
+        findings.append({
+            "layer": "全部类别覆盖布局",
+            "title": f"已构建高广度全部类别覆盖防线（覆盖 {len(present_cls)}/45 类）",
+            "risk_level": "核心发现",
+            "evidence": f"企业累计商标 {int(total_tm):,} 件（有效 {int(valid_tm or 0):,} 件），已覆盖 {len(present_cls)}/45 个尼斯国际分类，第9/35/42/7/41类等高发核心防御类别均已完成布局。",
+            "action": "持续做好核心主标跨类续展管控与三年未使用证据留存，防范闲置防御标遭遇撤三挑战。",
         })
 
     # 2. Invalid ratio & renewal/rejection pressure
@@ -214,34 +246,38 @@ def analyze_tm_forensics(
                 "action": "对同类目高近似商标核验公告期与在先使用证据，必要时启动异议或无效宣告程序。",
             })
 
-    # 5. Deep dispute verification
+    # 5. Deep dispute verification (single-MCP court_hearings with Current vs Historical time split)
     cross_rows: List[Dict[str, Any]] = []
-    if deep_probe_enabled and isinstance(cross_probe, Mapping) and cross_probe.get("probed"):
-        tm_disp = int(cross_probe.get("tm_dispute_samples") or 0)
-        hear_cnt = int(cross_probe.get("hearing_samples") or 0)
-        brands = list(cross_probe.get("brand_names") or [])
+    hearing_summary = core.get("court_hearings_summary")
+    ch_sum = hearing_summary if isinstance(hearing_summary, Mapping) else {}
+    if deep_probe_enabled and (ch_sum.get("sample_hearings") or (isinstance(cross_probe, Mapping) and cross_probe.get("probed"))):
+        tot_h = int(ch_sum.get("total_hearings") or (cross_probe.get("total_hearings") if isinstance(cross_probe, Mapping) else 0) or 0)
+        hear_cnt = int(ch_sum.get("sample_hearings") or (cross_probe.get("hearing_samples") if isinstance(cross_probe, Mapping) else 0) or 0)
+        tm_disp = int(ch_sum.get("tm_dispute_count") or (cross_probe.get("tm_dispute_samples") if isinstance(cross_probe, Mapping) else 0) or 0)
+        tm_cur = int(ch_sum.get("tm_current_count") or 0)
+        tm_hist = int(ch_sum.get("tm_historical_count") or 0)
+        tm_ratio = (tm_disp / hear_cnt * 100.0) if hear_cnt > 0 else 0.0
+        top_courts = ch_sum.get("top_courts") or []
+        court_txt = "、".join(f"{c['court']}({c['count']})" for c in top_courts[:3]) if top_courts else ""
+        hearing_scope = str(ch_sum.get("scope_note") or f"公开开庭公告累计披露 {tot_h:,} 条").rstrip("。")
+        res_txt = (
+            f"{hearing_scope}。核查样本 {hear_cnt} 条中命中涉商标侵权/不正当竞争 {tm_disp} 条（约 {tm_ratio:.1f}%）。"
+            f"时效分层：当年/近12个月 {tm_cur} 条、历史年份 {tm_hist} 条"
+            + (f"；高频法院：{court_txt}" if court_txt else "")
+        )
         cross_rows.append({
-            "核验维度": "商标侵权/字号纠纷开庭核查",
-            "来源": "司法涉诉与品牌专项数据",
-            "核查结果": f"开庭样本 {hear_cnt} 条中命中商标/不正当竞争/侵权相关 {tm_disp} 条",
-            "关注级别": "高关注" if tm_disp >= 2 else ("中关注" if tm_disp == 1 else "提示参考"),
+            "核验维度": "商标侵权与不正当竞争的近期开庭及历史记录",
+            "来源": "公开开庭公告与商标维权记录",
+            "核查结果": res_txt,
+            "关注级别": "高关注" if tm_cur >= 5 or tm_disp >= 10 else ("中关注" if tm_disp >= 1 else "提示参考"),
         })
-        if brands:
-            tm_names_joined = " ".join(str(r.get("商标名称") or "") for r in records)
-            unmatched = [b for b in brands if b and b not in tm_names_joined]
-            cross_rows.append({
-                "核验维度": "经营品牌与商标样本对齐",
-                "来源": "司法涉诉与品牌专项数据",
-                "核查结果": f"识别经营品牌 {len(brands)} 个（{'、'.join(brands[:4])}）；样本明细未直接命中 {len(unmatched)} 个",
-                "关注级别": "中关注" if unmatched else "提示参考",
-            })
         if tm_disp > 0:
             findings.append({
                 "layer": "涉诉维权核查",
-                "title": "商标/不正当竞争涉诉线索印证",
-                "risk_level": "高关注" if tm_disp >= 2 else "中关注",
-                "evidence": f"核查开庭公告样本 {hear_cnt} 条，检出 {tm_disp} 条涉商标/字号/不正当竞争案由。",
-                "action": "调取裁判文书核验主体为原告维权还是被告侵权，防范核心渠道下架与赔偿风险。",
+                "title": f"检出商标侵权/不正当竞争开庭 {tm_disp} 条（当年/近期 {tm_cur} 条、历史 {tm_hist} 条）",
+                "risk_level": "高关注" if tm_cur >= 5 else ("中关注" if tm_disp >= 2 else "提示参考"),
+                "evidence": res_txt + "。",
+                "action": "区分主体原告维权与被告侵权角色，重点关注当年/近12个月高发管辖法院及高频涉诉品类，强化电商渠道监控与维权取证。",
             })
 
     if not findings:
@@ -262,6 +298,6 @@ def analyze_tm_forensics(
         "cross_verifications": cross_rows,
         "summary_kpis": [
             {"label": "核心防御缺口", "value": f"{len(missing_def)}/5 类", "hint": "第9/35/42/7/41类高发防御类别未见布局数"},
-            {"label": "深度研判信号", "value": f"{len(findings)} 项", "hint": "覆盖防御缺口、失效结构与维权风险核查"},
+            {"label": "商标核查发现", "value": f"{len(findings)} 项", "hint": "覆盖防御缺口、失效结构与维权风险核查"},
         ],
     }

@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import json
 import pathlib
+from tm_scenarios import hearing_disclosure
 from typing import Any, Dict, List, Mapping
 
 from tm_matrix_model import build_tm_matrix_model
@@ -128,8 +129,8 @@ def _render_brand_conflict_html(payload: Mapping[str, Any], model: Mapping[str, 
             for f in findings
         )
         forensics_html = (
-            '<div class="card"><div class="panel-title">注册前冲突筛查研判与应对建议</div>'
-            f'<table><thead><tr><th>维度</th><th>研判结论</th><th>风险级别</th><th>客观依据</th><th>实务建议</th></tr></thead><tbody>{f_tr}</tbody></table></div>'
+            '<div class="card"><div class="panel-title">注册前近似商标核查与申请建议</div>'
+            f'<table><thead><tr><th>维度</th><th>核查结果</th><th>风险级别</th><th>客观依据</th><th>实务建议</th></tr></thead><tbody>{f_tr}</tbody></table></div>'
         )
 
     rec_rows = "".join(
@@ -351,7 +352,7 @@ def render_tm_matrix_html(payload: Mapping[str, Any]) -> str:
         f'<div class="cls-cell {"cls-hit" if c["covered"] else "cls-miss"}" data-cls="{_esc(c["class_label"])}">'
         f'<div class="cls-no">{_esc(c["class_label"])}</div>'
         f'<div class="cls-nm">{_esc(c["name"])}</div>'
-        f'<div class="cls-ct">{"布局 " + str(c["count"]) + " 件" if c["covered"] else "未布局"}</div>'
+        f'<div class="cls-ct">{("布局 " + str(c["count"]) + " 件") if (c["covered"] and c.get("count_exact", True) and c["count"] > 0) else (("已布局(样本" + str(c["count"]) + "件)") if (c["covered"] and c["count"] > 0) else ("已布局(含于其他)" if c["covered"] else "未布局"))}</div>'
         '</div>'
         for c in model.get("matrix_45") or []
     )
@@ -378,22 +379,45 @@ def render_tm_matrix_html(payload: Mapping[str, Any]) -> str:
     cross_rows = [c for c in (forensics.get("cross_verifications") or []) if isinstance(c, Mapping)] if deep_on else []
     forensics_card_html = ""
     if findings or cross_rows:
-        f_tr = "".join(
-            f'<tr><td><span class="badge">{_esc(f.get("layer"))}</span></td><td><strong>{_esc(f.get("title"))}</strong></td>'
-            f'<td>{_esc(f.get("risk_level"))}</td><td>{_esc(f.get("evidence"))}</td><td>{_esc(f.get("action"))}</td></tr>'
-            for f in findings
-        )
+        f_tbl = ""
+        if findings:
+            f_tr = "".join(
+                f'<tr><td><span class="badge">{_esc(f.get("layer"))}</span></td><td><strong>{_esc(f.get("title"))}</strong></td>'
+                f'<td>{_esc(f.get("risk_level"))}</td><td>{_esc(f.get("evidence"))}</td><td>{_esc(f.get("action"))}</td></tr>'
+                for f in findings
+            )
+            f_tbl = f'<table><thead><tr><th>维度</th><th>核查事项</th><th>关注级别</th><th>客观事实依据</th><th>防护建议</th></tr></thead><tbody>{f_tr}</tbody></table>'
         c_tbl = ""
         if deep_on and cross_rows:
             c_tr = "".join(
                 f'<tr><td><strong>{_esc(c.get("核验维度"))}</strong></td><td><code>{_esc(c.get("来源") or c.get("来源MCP"))}</code></td><td>{_esc(c.get("核查结果"))}</td><td><span class="badge">{_esc(c.get("关注级别"))}</span></td></tr>'
                 for c in cross_rows
             )
-            c_tbl = f'<div class="panel-title" style="margin-top:14px;">商标维权涉诉与经营品牌对齐</div><table><thead><tr><th>核验维度</th><th>数据来源</th><th>核查结果</th><th>关注级别</th></tr></thead><tbody>{c_tr}</tbody></table>'
+            c_tbl = f'<div class="panel-title" style="margin-top:14px;">商标维权涉诉与品牌核对</div><table><thead><tr><th>核验维度</th><th>数据来源</th><th>核查结果</th><th>关注级别</th></tr></thead><tbody>{c_tr}</tbody></table>'
         forensics_card_html = (
-            '<div class="card"><div class="panel-title">商标深度防御缺口与风险研判</div>'
-            f'<table><thead><tr><th>维度</th><th>研判主题</th><th>关注级别</th><th>客观事实依据</th><th>防护建议</th></tr></thead><tbody>{f_tr}</tbody></table>'
-            f'{c_tbl}</div>'
+            '<div class="card"><div class="panel-title">商标注册类别与争议记录</div>'
+            f'{f_tbl}{c_tbl}</div>'
+        )
+
+    # Trademark-infringement court hearing drilldown card (zero empty tbody)
+    tm_hearings_card_html = ""
+    ch_sum = core.get("court_hearings_summary") if isinstance(core.get("court_hearings_summary"), Mapping) else {}
+    ch_samples = [r for r in (ch_sum.get("tm_dispute_records") or []) if isinstance(r, Mapping)]
+    if ch_samples:
+        ch_tr = "".join(
+            f'<tr><td><span class="badge">{_esc(r.get("时效分层"))}</span></td>'
+            f'<td><strong>{_esc(r.get("案由"))}</strong></td>'
+            f'<td><code>{_esc(r.get("案号"))}</code></td>'
+            f'<td>{_esc(r.get("公告日期"))}</td>'
+            f'<td>{_esc(r.get("开庭法院"))}</td>'
+            f'<td>{_esc(r.get("相关当事人"))}</td></tr>'
+            for r in ch_samples[:25]
+        )
+        tm_hearings_card_html = (
+            '<div class="card">'
+            f'<div class="panel-title">商标侵权与不正当竞争开庭样本（{hearing_disclosure(ch_sum)}；样本 {int(ch_sum.get("sample_hearings") or 0)} 条中涉商标/不正当竞争 {int(ch_sum.get("tm_dispute_count") or 0)} 条，其中当年/近12月 {int(ch_sum.get("tm_current_count") or 0)} 条、历史 {int(ch_sum.get("tm_historical_count") or 0)} 条）</div>'
+            f'<div style="overflow-x:auto;"><table><thead><tr><th>时效分层</th><th>案由</th><th>案号</th><th>日期/年份</th><th>开庭法院</th><th>相关当事人</th></tr></thead><tbody>{ch_tr}</tbody></table></div>'
+            '</div>'
         )
 
     html_doc = f"""<!DOCTYPE html>
@@ -452,6 +476,7 @@ table{{width:100%;border-collapse:collapse;font-size:13px;}}th{{background:var(-
   </div>
   {charts_html}
   {forensics_card_html}
+  {tm_hearings_card_html}
   <div class="card">
     <div class="panel-title">企业商标申请与注册样本明细</div>
     <div class="filter-bar"><input id="tmFilter" type="search" placeholder="筛选商标名称 / 分类 / 代理机构..." oninput="filterRows('tmFilter','tmBody')"></div>

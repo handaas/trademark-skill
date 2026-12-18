@@ -34,7 +34,8 @@ def html_to_pdf(h, p): return None
 
 
 
-from common import REPORT_BANNER, REPORT_TYPE, attach_pagination, call_tool_once, collect_detail_pages, paid_call_scope, json_dumps, load_json_file, print_json
+from common import billing_unconfirmed
+from common import REPORT_BANNER, REPORT_TYPE, attach_pagination, call_tool_once, collect_detail_pages, large_page_plan, paid_call_scope, json_dumps, load_json_file, print_json
 import mcp_client
 from tm_conclusions import synthesize_tm_conclusions
 def prepare_draft(payload): return payload
@@ -45,6 +46,17 @@ from tm_cross_probe import probe_tm_cross
 from tm_forensics import analyze_tm_forensics
 from deliver_tm_workbook import build_tm_workbook
 from deliver_tm_matrix import write_tm_matrix_html
+from tm_scenarios import (
+    analyze_court_hearings_tm,
+    build_tm_compare_dry_run_payload,
+    build_tm_compare_payload,
+    build_tm_lifecycle_dry_run_payload,
+    build_tm_lifecycle_payload,
+    prepare_court_hearings,
+    resolve_scenario_mode,
+    validate_court_max_pages,
+)
+from deliver_tm_scenarios import generate_scenario_deliverables
 
 SAMPLE_PATH = pathlib.Path(__file__).resolve().parent.parent / "assets" / "report.example.json"
 
@@ -55,6 +67,7 @@ T_PROFILE = "trademark_bigdata_trademark_profile"
 T_STATS = "trademark_bigdata_trademark_stats"
 T_DETAIL = "trademark_bigdata_detail"
 T_REGISTER_SEARCH = "trademark_bigdata_register_search"
+T_COURT_HEARINGS = "trademark_bigdata_court_hearings"
 
 
 def _available_tool_names() -> set[str]:
@@ -72,32 +85,16 @@ def _safe_filename(name: str) -> str:
 
 
 def generate_deliverables(payload: Dict[str, Any], out_dir: pathlib.Path) -> List[Dict[str, str]]:
-    """Produce Trademark Workbook (.xlsx) & 45-Class Matrix HTML (Enterprise & Brand Conflict modes)."""
+    """Produce V3 Trademark deliverables across all 4 modes (Word .docx ONLY; data.json written by caller)."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    subject = payload.get("subject") or {}
-    core = payload.setdefault("core_analysis", {})
-    if "tm_matrix" not in core:
-        core["tm_matrix"] = build_tm_matrix_model(
-            payload, dry_run=bool((payload.get("data_source") or {}).get("dry_run"))
-        )
-    is_conflict = subject.get("mode") == "brand_conflict"
-    safe_name = _safe_filename(str(subject.get("enterprise") or subject.get("keywords") or subject.get("match_raw") or ("品牌预注册筛查" if is_conflict else "目标企业")))
-    if is_conflict:
-        xlsx_path = out_dir / f"商标预注册45类冲突矩阵_{safe_name}.xlsx"
-        html_path = out_dir / f"商标预注册冲突筛查看板_{safe_name}.html"
-        xlsx_title = "商标注册前45类冲突矩阵台账（Excel）"
-        html_title = "商标注册前45类近似冲突筛查看板（HTML）"
-    else:
-        xlsx_path = out_dir / f"商标资产与45类矩阵台账_{safe_name}.xlsx"
-        html_path = out_dir / f"商标45类防线与冲突看板_{safe_name}.html"
-        xlsx_title = "商标资产与45类分类矩阵台账（Excel）"
-        html_title = "商标45类防线矩阵与近似冲突看板（HTML）"
-    build_tm_workbook(payload, xlsx_path)
-    write_tm_matrix_html(payload, html_path)
-    deliverables = [
-        {"kind": "xlsx", "title": xlsx_title, "path": str(xlsx_path)},
-        {"kind": "matrix_html", "title": html_title, "path": str(html_path)},
-    ]
+    scenario_mode = resolve_scenario_mode(payload)
+    if scenario_mode in ("enterprise", "brand_conflict"):
+        core = payload.setdefault("core_analysis", {})
+        if "tm_matrix" not in core:
+            core["tm_matrix"] = build_tm_matrix_model(
+                payload, dry_run=bool((payload.get("data_source") or {}).get("dry_run"))
+            )
+    deliverables = generate_scenario_deliverables(payload, out_dir)
     payload["deliverables"] = deliverables
     return deliverables
 
@@ -199,6 +196,9 @@ def _int(value: Any) -> Optional[int]:
 def _safe_call(tool: str, arguments: Dict[str, Any]) -> Any:
     try:
         result = call_tool_once(mcp_client.call_tool, tool, arguments)
+        pending = billing_unconfirmed(result)
+        if pending:
+            return pending
         # Detect API error responses (405, etc.) and return error marker
         if _is_api_error(result):
             return {"_error": "API错误", "_raw": result}
@@ -224,6 +224,7 @@ def _collect_detail_pages(tool: str, arguments: Dict[str, Any], max_pages: int) 
     return collect_detail_pages(
         _safe_call, tool, dict(arguments), get_rows=_first_list, get_total=_safe_total,
         is_error=_is_api_error, max_pages=max_pages,
+        page_plan=large_page_plan if tool == T_SEARCH and arguments.get("keywordType") == "申请人" else None,
     )
 
 
@@ -432,6 +433,8 @@ def build_core_analysis(profile: Mapping[str, Any], search: Any, stats: Mapping[
             "国际分类": _text(item.get("internationalClass") or item.get("tmSingleInternationalClass")) or "-",
             "申请日期": _text(item.get("tmApplicationTime")) or "-",
             "注册日期": _text(item.get("tmRegTime")) or "-",
+            "专有权起算日": _text(item.get("tmSpecialBeginDate")) or "-",
+            "专有权截止日": _text(item.get("tmSpecialEndDate")) or "-",
             "商标状态": _text(item.get("tmStatus")) or "-",
             "代理机构": _text(item.get("tmAgentName")) or "-",
         })
@@ -508,13 +511,13 @@ def _trend_analysis(rows: List[Mapping[str, Any]], as_of_year: Optional[int] = N
             partial_period = _text(points[-1][0])
             points = complete
     if len(points) < 3:
-        return {"insufficient": "完整年度不足 3 期，未作趋势研判", "partial_period": partial_period}
+        return {"insufficient": "完整年度不足 3 期，暂不比较历年变化", "partial_period": partial_period}
 
     last_n = points[-1][1]
     prev_n = points[-2][1]
     if min(last_n, prev_n) < 10:
         return {
-            "insufficient": "近两个完整年度数量过少（<10 件/年），未作同比研判",
+            "insufficient": "近两个完整年度数量过少（<10 件/年），暂不作同比分析",
             "partial_period": partial_period,
             "last_period": _text(points[-1][0]),
             "last": last_n,
@@ -662,7 +665,7 @@ def build_insights(subject: Mapping[str, Any], core: Mapping[str, Any], metrics:
         if ta and not ta.get("insufficient"):
             extra = f"；{ta['partial_period']} 年数据截至生成时点，未纳入趋势比较" if ta.get("partial_period") else ""
             insights.append({
-                "feature": "申请趋势研判",
+                "feature": "申请趋势",
                 "evidence": f"峰值出现在“{ta['peak_period']}”（{ta['peak_value']:.0f} 件）；{ta['yoy'] or '近两个完整年度基本持平'}{extra}。",
                 "interpretation": "趋势仅描述申请数量变化，不能单独证明品牌投入、业务扩张或收缩，需结合产品发布和经营资料核验。",
             })
@@ -672,7 +675,7 @@ def build_insights(subject: Mapping[str, Any], core: Mapping[str, Any], metrics:
         if ta and not ta.get("insufficient") and ta.get("direction") != "基本持平":
             extra = f"；{ta['partial_period']} 年数据截至生成时点，未纳入趋势比较" if ta.get("partial_period") else ""
             insights.append({
-                "feature": "注册趋势研判",
+                "feature": "注册趋势",
                 "evidence": f"注册峰值在“{ta['peak_period']}”（{ta['peak_value']:.0f} 件）；{ta['yoy'] or ta['direction']}{extra}。",
                 "interpretation": "注册趋势描述报告期核准数量，可能对应更早申请；不能单独证明权利持续稳固。",
             })
@@ -729,13 +732,26 @@ def build_dry_run_payload(raw: str, keyword_type: str, *, include_extended: bool
     _, tm_aud = clean_tm_payload(core.get("search_records") or [], dataset="商标检索明细", key_fields=("申请号", "商标名称", "国际分类"))
     metrics = sample.get("metrics") or []
     report = apply_content_review(_assemble(subject, core, metrics, dry_run=True))
+    if deep_probe:
+        ref_d = dt.date.today()
+        dry_hearings = {
+            "total": 12,
+            "resultList": [
+                {"caseId": "dry_h1", "caseReason": "侵害商标权纠纷", "publishUnit": "示例市中级人民法院", "relatedCaseNumber": f"({ref_d.year})粤01民初101号", "publishDate": (ref_d - dt.timedelta(days=45)).isoformat(), "caseRelatedPerson": [{"name": "示例经销部"}]},
+                {"caseId": "dry_h2", "caseReason": "不正当竞争纠纷", "publishUnit": "示例区人民法院", "relatedCaseNumber": f"({ref_d.year - 1})粤0101民初202号", "publishDate": (ref_d - dt.timedelta(days=450)).isoformat(), "caseRelatedPerson": [{"name": "示例商贸行"}]},
+            ],
+        }
+        dry_dual, dry_sum = analyze_court_hearings_tm(dry_hearings, enterprise_name=str(subject.get("enterprise") or raw), months=12, ref_date=ref_d)
+        report["risk_dual_track"] = dry_dual
+        report["core_analysis"]["court_hearings_summary"] = dry_sum
     report["core_analysis"]["tm_forensics"] = analyze_tm_forensics(
         report["core_analysis"],
-        cross_probe={"probed": True, "tm_dispute_samples": 0, "hearing_samples": 0, "brand_names": []} if deep_probe else None,
+        cross_probe={"probed": True, "tm_dispute_samples": 2, "hearing_samples": 2, "brand_names": []} if deep_probe else None,
         deep_probe_enabled=deep_probe,
         extended_enabled=include_extended,
     )
     report.setdefault("data_source", {})["data_hygiene"] = summarize_hygiene([tm_aud])
+    report["data_source"]["scenario_mode"] = "enterprise"
     report["data_source"]["enabled_modules"] = {
         "extended_enabled": bool(include_extended),
         "deep_probe_enabled": bool(deep_probe),
@@ -1023,6 +1039,7 @@ def _assemble_brand_conflict_report(
         "insights": [],
         "data_source": {
             "mcp_server": "trademark-mcp-server",
+            "scenario_mode": "brand_conflict",
             "products": products_used,
             "generated_at": gen_at,
             "dry_run": dry_run,
@@ -1076,7 +1093,7 @@ def build_brand_conflict_payload(
     nice_class: Optional[str] = None,
     tm_status: Optional[str] = None,
     page_size: int = 50,
-    max_pages: int = 1,
+    max_pages: int = 6,
 ) -> Dict[str, Any]:
     """Brand Pre-Registration Conflict Screening Mode (single-MCP closed loop on trademark-mcp-server)."""
     if isinstance(max_pages, bool) or not isinstance(max_pages, int) or max_pages < 1:
@@ -1149,9 +1166,11 @@ def build_payload(
     include_extended: bool = False,
     deep_probe: bool = False,
     probe_top: int = 10,
+    court_max_pages: Optional[int] = None,
 ) -> Dict[str, Any]:
     if isinstance(max_pages, bool) or not isinstance(max_pages, int) or max_pages < 1:
         raise ValueError("max_pages 必须为正整数")
+    validate_court_max_pages(court_max_pages)
     resolved = resolve_enterprise_name(raw)
     if (resolved.get("fuzzy_total") or 0) > 1:
         subject = build_subject(raw, resolved, keyword_type)
@@ -1204,7 +1223,31 @@ def build_payload(
     report = apply_content_review(_assemble(subject, core, metrics, dry_run=False))
     if ext_products:
         report.setdefault("data_source", {}).setdefault("products", []).extend(ext_products)
-    probe_res = probe_tm_cross(enterprise) if (deep_probe and probe_top > 0) else None
+    pag_map: Dict[str, Any] = {"商标检索明细": search}
+    probe_res: Optional[Dict[str, Any]] = None
+    if deep_probe and probe_top > 0:
+        hearing_pages = court_max_pages if court_max_pages is not None else min(max_pages, 4)
+        ch_raw = _collect_detail_pages(
+            T_COURT_HEARINGS,
+            {"matchKeyword": enterprise, "keywordType": keyword_type, "pageSize": 50},
+            hearing_pages,
+        )
+        ch_clean, ch_aud = prepare_court_hearings(ch_raw, dataset="开庭公告与商标维权样本")
+        hygiene_audits.append(ch_aud)
+        pag_map["开庭公告样本"] = ch_clean
+        ch_dual, ch_sum = analyze_court_hearings_tm(ch_clean, enterprise_name=enterprise, months=12)
+        report["risk_dual_track"] = ch_dual
+        report["core_analysis"]["court_hearings_summary"] = ch_sum
+        report.setdefault("data_source", {}).setdefault("products", []).append(
+            {"name": "开庭公告与商标维权检索", "product_id": "66a0e123bc2d198e864482c4"}
+        )
+        probe_res = {
+            "probed": bool(ch_sum.get("sample_hearings")),
+            "total_hearings": ch_sum.get("total_hearings", 0),
+            "hearing_samples": ch_sum.get("sample_hearings", 0),
+            "tm_dispute_samples": ch_sum.get("tm_dispute_count", 0),
+            "brand_names": [],
+        }
     report["core_analysis"]["tm_forensics"] = analyze_tm_forensics(
         report["core_analysis"],
         cross_probe=probe_res,
@@ -1212,12 +1255,53 @@ def build_payload(
         extended_enabled=bool(include_extended),
     )
     report.setdefault("data_source", {})["data_hygiene"] = summarize_hygiene(hygiene_audits)
+    report["data_source"]["scenario_mode"] = "enterprise"
     report["data_source"]["enabled_modules"] = {
         "extended_enabled": bool(include_extended),
         "deep_probe_enabled": bool(deep_probe),
     }
-    report = attach_pagination(report, {"商标检索明细": search})
+    report = attach_pagination(report, pag_map)
     return synthesize_tm_conclusions(report)
+
+
+@paid_call_scope
+def _run_compare_paid(
+    enterprises: Sequence[str],
+    max_pages: int,
+    *,
+    court_max_pages: Optional[int] = None,
+    court_enterprise: Optional[str] = None,
+) -> Dict[str, Any]:
+    return build_tm_compare_payload(
+        enterprises,
+        safe_call=_safe_call,
+        resolve_enterprise=resolve_enterprise_name,
+        is_error=_is_api_error,
+        first_list=_first_list,
+        safe_total=_safe_total,
+        max_pages=max_pages,
+        court_max_pages=court_max_pages,
+        court_enterprise=court_enterprise,
+    )
+
+
+@paid_call_scope
+def _run_lifecycle_paid(
+    enterprise: str, max_pages: int, detail_top: int, *, court_max_pages: Optional[int] = None,
+    registered_max_pages: Optional[int] = None,
+) -> Dict[str, Any]:
+    return build_tm_lifecycle_payload(
+        enterprise,
+        safe_call=_safe_call,
+        resolve_enterprise=resolve_enterprise_name,
+        is_error=_is_api_error,
+        first_list=_first_list,
+        safe_total=_safe_total,
+        max_pages=max_pages,
+        detail_top=detail_top,
+        court_max_pages=court_max_pages,
+        registered_max_pages=registered_max_pages,
+    )
 
 
 # --------------------------------------------------------------------------- #
@@ -1226,35 +1310,79 @@ def build_payload(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Compose a trademark big-data report via the trademark MCP.")
-    parser.add_argument("--enterprise", default=None, help="企业全称或关键词（企业模式；提供 --brand-keyword 时可省略）")
+    parser.add_argument("--enterprise", default=None, help="企业全称或关键词（单企资产盘点 / 续展与维权审计模式）")
+    parser.add_argument("--compare", default=None, help="多企横向对标：逗号分隔 2–5 家企业名称（如 \"华为技术有限公司,美的集团股份有限公司\"）")
+    parser.add_argument("--mode", default="auto", choices=["auto", "enterprise", "brand_conflict", "compare", "lifecycle"], help="分析场景模式：auto / enterprise / brand_conflict / compare / lifecycle")
     parser.add_argument("--brand-keyword", default=None, help="拟注册品牌/商标字号关键词（提供后进入商标注册前近似冲突筛查模式）")
     parser.add_argument("--nice-class", default=None, help="拟申报尼斯国际分类号（如 9 或 9,35,42；留空则全45类扫描）")
     parser.add_argument("--keyword-type", default="name", help="主体类型：name/nameId/regNumber/socialCreditCode")
     parser.add_argument("--tm-status", default=None, help="可选商标状态过滤（如 商标已注册 / 商标申请中 / 初审公告 等）")
-    parser.add_argument("--page-size", type=int, default=None, help="商标检索明细分页大小（最多 50；企业模式默认 10，冲突筛查模式默认 50）")
-    parser.add_argument("--max-pages", type=int, default=1, help="商标检索明细最多查询页数（正整数，默认 1 页）")
+    parser.add_argument("--page-size", type=int, default=None, help="商标检索明细分页大小（最多 50，默认 50）")
+    parser.add_argument("--max-pages", type=int, default=6, help="明细分页查询上限（正整数，默认 6 页）")
+    parser.add_argument("--registered-max-pages", type=int, help="生命周期模式已注册商标采集页数上限（每页 50 条）")
+    parser.add_argument("--court-max-pages", type=int, help="仅设置开庭公告采集上限（每页 50 条，对比模式须同时指定企业）")
+    parser.add_argument("--court-enterprise", help="对比模式中应用开庭公告专项页数的一个企业，须与 --compare 输入之一一致")
+    parser.add_argument("--detail-top", type=int, default=10, help="lifecycle 模式下单标全流程穿透上限（默认 10 件）")
     parser.add_argument("--dry-run", action="store_true", help="不调用真实服务，使用样例数据组装报告骨架")
     parser.add_argument("--output", help="输出 JSON 路径；省略则打印到 stdout")
     parser.add_argument("--report-output", help="同时输出 HTML 报告（.html）与 Markdown 报告（.md）")
     parser.add_argument("--pdf-output", help="额外输出 PDF 报告（.pdf）；需要 Playwright + Chromium")
     parser.add_argument("--basic-only", action="store_true", help="仅调用基础商标工具，不探测商标详情与注册近似检索扩展接口")
-    parser.add_argument("--probe-top", type=int, default=10, help="涉诉维权与经营品牌对齐核查上限（默认 10）")
-    parser.add_argument("--no-deep-probe", action="store_true", help="关闭涉诉维权与经营品牌对齐核查")
-    parser.add_argument("--no-deliverables", action="store_true", help="跳过生成商标 Excel 与 45 类矩阵看板 HTML")
+    parser.add_argument("--probe-top", type=int, default=10, help="涉诉维权开庭核查开关上限（默认 10）")
+    parser.add_argument("--no-deep-probe", action="store_true", help="关闭商标侵权涉诉开庭核查")
+    parser.add_argument("--no-deliverables", action="store_true", help="跳过生成商标交付物文件")
     args = parser.parse_args()
 
     if args.max_pages < 1:
         parser.error("--max-pages 必须为正整数")
 
-    conflict_mode = bool(args.brand_keyword) and not args.enterprise
-    if not conflict_mode and not args.enterprise:
-        parser.error("请提供 --enterprise（企业商标分析）或 --brand-keyword（商标注册前近似冲突筛查模式）")
+    compare_ents = [x.strip() for x in _re.split(r"[,，;；]+", args.compare or "") if x.strip()]
+    compare_mode = bool(compare_ents) or args.mode == "compare"
+    lifecycle_mode = (args.mode == "lifecycle") and not compare_mode
+    conflict_mode = (args.mode == "brand_conflict" or (bool(args.brand_keyword) and not args.enterprise)) and not compare_mode and not lifecycle_mode
+    try:
+        validate_court_max_pages(args.court_max_pages)
+    except ValueError as exc:
+        parser.error(str(exc))
+    if args.registered_max_pages is not None and (not lifecycle_mode or args.registered_max_pages < 1):
+        parser.error("--registered-max-pages 只适用于生命周期模式且须为正整数")
+    if args.court_enterprise is not None and (not compare_mode or args.court_max_pages is None):
+        parser.error("--court-enterprise 须与对比模式的 --court-max-pages 同时使用。")
+    if args.court_max_pages is not None:
+        if conflict_mode or args.no_deep_probe or (not (compare_mode or lifecycle_mode) and args.probe_top <= 0):
+            parser.error("--court-max-pages 须用于开启开庭公告核查的模式。")
+        if compare_mode and args.court_enterprise not in compare_ents[:5]:
+            parser.error("--court-enterprise 须与前 5 个对比输入企业之一一致。")
+
+    if compare_mode:
+        if len(compare_ents) < 2 and not args.dry_run:
+            parser.error("--compare 模式至少需要提供 2 家企业（以逗号分隔）")
+    elif lifecycle_mode:
+        if not args.enterprise:
+            parser.error("--mode lifecycle 模式需要提供 --enterprise")
+    elif not conflict_mode and not args.enterprise:
+        parser.error("请提供 --enterprise、--compare 或 --brand-keyword")
 
     ext_on = not args.basic_only
     deep_on = not args.no_deep_probe
-    resolved_ps = args.page_size if args.page_size is not None else (50 if conflict_mode else 10)
+    resolved_ps = args.page_size if args.page_size is not None else 50
 
-    if conflict_mode:
+    if compare_mode:
+        if args.dry_run:
+            payload = build_tm_compare_dry_run_payload(compare_ents)
+        else:
+            payload = _run_compare_paid(
+                compare_ents, args.max_pages, court_max_pages=args.court_max_pages, court_enterprise=args.court_enterprise,
+            )
+    elif lifecycle_mode:
+        if args.dry_run:
+            payload = build_tm_lifecycle_dry_run_payload(args.enterprise)
+        else:
+            payload = _run_lifecycle_paid(
+                args.enterprise, args.max_pages, max(1, args.detail_top), court_max_pages=args.court_max_pages,
+                registered_max_pages=args.registered_max_pages,
+            )
+    elif conflict_mode:
         if args.dry_run:
             payload = build_brand_conflict_dry_run_payload(
                 args.brand_keyword, nice_class=args.nice_class, tm_status=args.tm_status,
@@ -1273,6 +1401,7 @@ def main() -> None:
         payload = build_payload(
             args.enterprise, args.keyword_type, args.tm_status, resolved_ps, args.max_pages,
             include_extended=ext_on, deep_probe=deep_on, probe_top=max(0, args.probe_top),
+            court_max_pages=args.court_max_pages,
         )
 
     payload = prepare_draft(payload)

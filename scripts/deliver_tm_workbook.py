@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import pathlib
 import unicodedata
+from tm_scenarios import hearing_disclosure
 from typing import Any, Mapping, Sequence
 
 import openpyxl
@@ -84,13 +85,13 @@ def _table(ws, start_row: int, headers: Sequence[str], rows: Sequence[Sequence[A
         for c_i, val in enumerate(row, start=1):
             cell = ws.cell(cur, c_i, val if val not in (None, "") else "-")
             sval = str(val)
-            if sval == "已布局" or sval.startswith("未见冲突"):
+            if sval.startswith("已布局") or sval.startswith("未见冲突") or sval.startswith("安全在期"):
                 cell.fill = _GREEN_FILL
                 cell.font = _GREEN_FONT
-            elif sval == "高冲突风险" or sval == "有效阻断":
+            elif sval in ("高冲突风险", "有效阻断", "已届满/超期", "1年内急需续展", "当年/近期"):
                 cell.fill = _RED_FILL
                 cell.font = _RED_FONT
-            elif sval == "中冲突风险" or sval == "审查异议中":
+            elif sval in ("中冲突风险", "审查异议中", "2年内续展预警"):
                 cell.fill = _AMBER_FILL
                 cell.font = _AMBER_FONT
             else:
@@ -125,10 +126,10 @@ def _build_brand_conflict_workbook(payload: Mapping[str, Any], model: Mapping[st
     r = _table(ws1, r + 1, ["指标名称", "当前值", "口径说明"], [[k["label"], k["value"], k["hint"]] for k in (model.get("kpis") or [])], [24, 24, 54], wrap_cols={3})
     findings = [f for f in (forensics.get("findings") or []) if isinstance(f, Mapping)]
     if findings:
-        ws1.cell(r, 1, "二、冲突筛查研判与应对建议").font = _SEC_FONT
+        ws1.cell(r, 1, "二、近似商标核查与申请建议").font = _SEC_FONT
         r = _table(
             ws1, r + 1,
-            ["维度", "研判结论与依据", "申报应对建议"],
+            ["维度", "核查结果及依据", "申报应对建议"],
             [[f"[{f.get('risk_level')}] {f.get('layer')}", f"{f.get('title')}；{f.get('evidence')}", f.get("action")] for f in findings],
             [24, 48, 48],
             wrap_cols={2, 3},
@@ -241,7 +242,7 @@ def build_tm_workbook(payload: Mapping[str, Any], output_path: str | pathlib.Pat
     r = _banner(ws1, 3, f"{model['subject_name']} · 商标资产布局与防御总览", f"生成时间：{model['generated_at']} | 申请量与注册量分属不同队列，不作成功率解读{hyg_txt}")
     ws1.cell(r, 1, "核心指标 KPI").font = _SEC_FONT
     r = _table(ws1, r + 1, ["指标名称", "当前值", "口径说明"], [[k["label"], k["value"], k["hint"]] for k in model["kpis"]], [24, 22, 54], wrap_cols={3})
-    ws1.cell(r, 1, "口径披露与品牌矩阵研判").font = _SEC_FONT
+    ws1.cell(r, 1, "统计范围与品牌分布").font = _SEC_FONT
     disc_rows = [["口径提示", d, "严格遵循商标统计边界"] for d in model["disclosures"]]
     ins_rows = [[i.get("feature"), i.get("evidence"), i.get("interpretation")] for i in model["insights"]]
     _table(ws1, r + 1, ["主题", "事实依据", "品牌防护建议"], disc_rows + ins_rows, [22, 44, 50], wrap_cols={2, 3})
@@ -250,10 +251,19 @@ def build_tm_workbook(payload: Mapping[str, Any], output_path: str | pathlib.Pat
     # Sheet 2: 45类国际分类矩阵
     ws2 = wb.create_sheet("45类国际分类矩阵")
     r2 = _banner(ws2, 5, f"{model['subject_name']} · 第 1-45 类尼斯国际分类覆盘矩阵", f"已覆盖类别：{model['covered_count']} / 45 类 | 其他/未分类桶单列：{model['unclassified_count']} 件")
-    mat_rows = [[c["class_no"], c["class_label"], c["name"], c["count"], c["status"]] for c in model["matrix_45"]]
+    mat_rows = [
+        [
+            c["class_no"],
+            c["class_label"],
+            c["name"],
+            c["count"] if c.get("count_exact", True) else (f"样本{c['count']}件(归入其他)" if c["count"] else "含于其他桶"),
+            c["status"],
+        ]
+        for c in model["matrix_45"]
+    ]
     if model["unclassified_count"]:
-        mat_rows.append(["-", "其他/未分类", "未映射具体分类桶", model["unclassified_count"], "未归类桶"])
-    _table(ws2, r2, ["类号", "国际分类", "核心商品/服务群组", "已布局件数", "覆盖状态"], mat_rows, [10, 14, 34, 16, 18], center_cols={1, 2, 5})
+        mat_rows.append(["-", "其他/未分类", "未细分归类聚合桶", model["unclassified_count"], "未细分聚合桶"])
+    _table(ws2, r2, ["类号", "国际分类", "核心商品/服务群组", "已布局件数", "覆盖状态"], mat_rows, [10, 14, 34, 20, 20], center_cols={1, 2, 5})
     ws2.freeze_panes = "A5"
 
     # Sheet 3: 状态与申请注册趋势
@@ -292,23 +302,23 @@ def build_tm_workbook(payload: Mapping[str, Any], output_path: str | pathlib.Pat
         )
     ws4.freeze_panes = "A5"
 
-    # Sheet 5: 商标深度防御研判
+    # Sheet 5: 商标注册情况核查
     findings = [f for f in (forensics.get("findings") or []) if isinstance(f, Mapping)]
     cross_rows = [c for c in (forensics.get("cross_verifications") or []) if isinstance(c, Mapping)] if deep_on else []
     if findings or cross_rows:
-        ws5 = wb.create_sheet("商标深度防御与核验" if deep_on else "商标深度防御研判")
+        ws5 = wb.create_sheet("商标注册和维权记录" if deep_on else "商标注册情况核查")
         r5 = _banner(ws5, 5, f"{model['subject_name']} · 商标防御缺口与风险穿透", "基于清洗后明细计算防御类别缺口与失效结构" + ("，并联动涉诉/经营核验" if deep_on else ""))
-        ws5.cell(r5, 1, "核心防御与风险研判信号").font = _SEC_FONT
+        ws5.cell(r5, 1, "注册和争议信息").font = _SEC_FONT
         r5 = _table(
             ws5, r5 + 1,
-            ["维度", "研判主题", "关注级别", "客观事实依据", "排查与防护建议"],
+            ["维度", "核查事项", "关注级别", "客观事实依据", "排查与防护建议"],
             [[f.get("layer"), f.get("title"), f.get("risk_level"), f.get("evidence"), f.get("action")] for f in findings],
             [16, 26, 12, 46, 44],
             wrap_cols={2, 4, 5}, center_cols={1, 3},
         )
         if deep_on and cross_rows:
-            ws5.cell(r5, 1, "维权涉诉与经营品牌对齐").font = _SEC_FONT
-            _table(
+            ws5.cell(r5, 1, "维权涉诉与时效核对").font = _SEC_FONT
+            r5 = _table(
                 ws5, r5 + 1,
                 ["核验维度", "数据来源", "核查结果", "关注级别"],
                 [[c.get("核验维度"), c.get("来源") or c.get("来源MCP"), c.get("核查结果"), c.get("关注级别")] for c in cross_rows],
@@ -316,6 +326,24 @@ def build_tm_workbook(payload: Mapping[str, Any], output_path: str | pathlib.Pat
                 wrap_cols={1, 3}, center_cols={4},
             )
         ws5.freeze_panes = "A5"
+
+    ch_sum = core.get("court_hearings_summary") if isinstance(core.get("court_hearings_summary"), Mapping) else {}
+    ch_disputes = [r for r in (ch_sum.get("tm_dispute_records") or []) if isinstance(r, Mapping)]
+    if ch_disputes:
+        ws6 = wb.create_sheet("商标侵权开庭台账")
+        r6 = _banner(
+            ws6, 6,
+            f"{model['subject_name']} · 商标侵权与不正当竞争开庭台账",
+            f"开庭{hearing_disclosure(ch_sum)} | 样本 {int(ch_sum.get('sample_hearings') or 0)} 条 | 涉商标/不正当竞争 {int(ch_sum.get('tm_dispute_count') or 0)} 条（当年/近期 {int(ch_sum.get('tm_current_count') or 0)} / 历史 {int(ch_sum.get('tm_historical_count') or 0)}）",
+        )
+        _table(
+            ws6, r6,
+            ["时效分层", "案由", "案号", "日期/年份", "开庭法院", "相关当事人"],
+            [[r.get("时效分层"), r.get("案由"), r.get("案号"), r.get("公告日期"), r.get("开庭法院"), r.get("相关当事人")] for r in ch_disputes],
+            [14, 24, 24, 14, 26, 40],
+            wrap_cols={2, 5, 6}, center_cols={1, 4},
+        )
+        ws6.freeze_panes = "A5"
 
     out.parent.mkdir(parents=True, exist_ok=True)
     wb.save(out)
