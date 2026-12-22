@@ -83,6 +83,15 @@
 | 多企商标防线与 45 类布局横向对标 | Word 专报 + JSON 数据 | 资产有效率对比、重兵对垒类与近 12 个月上新雷达 |
 | 商标全生命周期续展预警与维权审计 | Word 专报 + JSON 数据 | 10 年续展倒计时分层、单标流程穿透与撤三复审敞口 |
 
+**快速查看示例交付物**（更多说明见 [示例总览](examples/README.md)）：
+
+| 示例场景 | 快速查看 |
+| --- | --- |
+| 华为 vs 美的 · 商标防线与45类布局横向对标报告 | [Word](examples/tm_compare_huawei_midea/商标防线横向对标专报_华为_vs_美的.docx) · [JSON](examples/tm_compare_huawei_midea/data.json) · [说明](examples/tm_compare_huawei_midea/README.md) |
+| 星途·第9/35/42类 · 商标注册前近似冲突筛查报告 | [Word](examples/tm_conflict_xingtu/商标预注册冲突筛查专报_星途·第9_35_42类.docx) · [JSON](examples/tm_conflict_xingtu/data.json) · [说明](examples/tm_conflict_xingtu/README.md) |
+| 珠海格力电器股份有限公司 商标大数据报告 | [Word](examples/tm_gree/商标资产与45类防线专报_珠海格力电器股份有限公司.docx) · [JSON](examples/tm_gree/data.json) · [说明](examples/tm_gree/README.md) |
+| 华为技术有限公司 · 商标全生命周期续展预警与侵权维权审计报告 | [Word](examples/tm_lifecycle_huawei/商标全生命周期续展与维权审计专报_华为技术有限公司.docx) · [JSON](examples/tm_lifecycle_huawei/data.json) · [说明](examples/tm_lifecycle_huawei/README.md) |
+
 ## 💡 使用数据时，请留意
 
 - **近似初筛不替代专业检索。** 公开近似冲突筛查主要基于文字与分类初筛，正式提交注册前，还需由专业商标代理机构结合四位类似群组、读音含义与图形要素复核。

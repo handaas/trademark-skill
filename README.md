@@ -116,15 +116,28 @@ python3 trademark-skill/scripts/verify_gate.py trademark-skill/output/tm_gree
 
 > Word 专报严格执行机构级精装标准（独立 A4 场景封面与插图、全包 `微软雅黑` + `zh-CN`、「数据洞察」、内存预渲染 2x 高清图谱、文末两个附录）；每次编译自动通过 `verify_gate.py` 交付校验项校验。
 
+### 快速查看示例交付物
+
+全部业务场景示例成品已整理在 [examples/README.md](examples/README.md)，点击下方链接可直接快速查看：
+
+| 示例场景 | 模式 | 快速查看 |
+| --- | --- | --- |
+| 华为 vs 美的 · 商标防线与45类布局横向对标报告 | `compare` | [Word](examples/tm_compare_huawei_midea/商标防线横向对标专报_华为_vs_美的.docx) · [JSON](examples/tm_compare_huawei_midea/data.json) · [说明](examples/tm_compare_huawei_midea/README.md) |
+| 星途·第9/35/42类 · 商标注册前近似冲突筛查报告 | `brand_conflict` | [Word](examples/tm_conflict_xingtu/商标预注册冲突筛查专报_星途·第9_35_42类.docx) · [JSON](examples/tm_conflict_xingtu/data.json) · [说明](examples/tm_conflict_xingtu/README.md) |
+| 珠海格力电器股份有限公司 商标大数据报告 | `enterprise` | [Word](examples/tm_gree/商标资产与45类防线专报_珠海格力电器股份有限公司.docx) · [JSON](examples/tm_gree/data.json) · [说明](examples/tm_gree/README.md) |
+| 华为技术有限公司 · 商标全生命周期续展预警与侵权维权审计报告 | `lifecycle` | [Word](examples/tm_lifecycle_huawei/商标全生命周期续展与维权审计专报_华为技术有限公司.docx) · [JSON](examples/tm_lifecycle_huawei/data.json) · [说明](examples/tm_lifecycle_huawei/README.md) |
+
 ## 目录结构与延伸阅读
 
 ```text
 trademark-skill/
 ├── README.md                      # 安装、配置与使用指南
+├── PRODUCT_README.md              # 面向业务用户的产品介绍与场景说明
 ├── SKILL.md                       # 智能体使用契约、场景路由与写作规范
 ├── requirements.txt               # 本 Skill 独立运行依赖
 ├── agents/openai.yaml             # 智能体元数据定义
 ├── assets/config.example.json     # 脱敏示例配置
+├── examples/                      # 业务场景示例交付物与说明（见 examples/README.md）
 ├── references/
 │   ├── deliverable-spec.md        # 交付物规格说明
 │   └── mcp-tools-reference.md     # MCP 工具参考 — trademark-mcp-server
@@ -139,5 +152,7 @@ trademark-skill/
 ```
 
 - [使用流程、意图路由与执行契约（SKILL.md）](SKILL.md)
+- [产品介绍与业务场景说明（PRODUCT_README.md）](PRODUCT_README.md)
+- [业务场景示例交付物总览（examples/README.md）](examples/README.md)
 - [交付物规格说明（`trademark-skill`）](references/deliverable-spec.md)
 - [MCP 工具参考 — trademark-mcp-server](references/mcp-tools-reference.md)

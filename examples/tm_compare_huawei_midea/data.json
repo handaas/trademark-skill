@@ -1,0 +1,6688 @@
+{
+  "schema_version": "v3",
+  "report_type": "trademark_analysis",
+  "title": "华为 vs 美的 · 商标防线与45类布局横向对标报告",
+  "banner": "商标大数据报告",
+  "subject": {
+    "mode": "compare",
+    "enterprise": "华为 vs 美的",
+    "enterprises": [
+      "华为技术有限公司",
+      "美的集团股份有限公司"
+    ],
+    "short_names": [
+      "华为",
+      "美的"
+    ],
+    "matchKeyword": "华为 vs 美的",
+    "keywordType": "compare",
+    "match_raw": "华为技术有限公司、美的集团股份有限公司",
+    "resolved": true
+  },
+  "abstract": "本报告围绕「华为技术有限公司、美的集团股份有限公司」开展多企商标防线与 45 类布局横向对标，覆盖企业商标总量与资产有效率、45 类尼斯国际分类覆盖缺项、2017–2026 年十年申请注册曲线、近 12 个月新推品牌雷达（捕获 208 条）及近期及历史商标侵权案件对比（当年/近期 134 条 vs 历史 72 条）。明细部分展示按分页范围获取的近期核心样本，具体覆盖条数与统计口径详见「口径与边界」。",
+  "summary": "本报告围绕「华为技术有限公司、美的集团股份有限公司」开展多企商标防线与 45 类布局横向对标，覆盖企业商标总量与资产有效率、45 类尼斯国际分类覆盖缺项、2017–2026 年十年申请注册曲线、近 12 个月新推品牌雷达（捕获 208 条）及近期及历史商标侵权案件对比（当年/近期 134 条 vs 历史 72 条）。明细部分展示按分页范围获取的近期核心样本，具体覆盖条数与统计口径详见「口径与边界」。",
+  "executive_highlights": [
+    {
+      "tone": "navy",
+      "tag": "资产规模与有效率",
+      "title": "华为商标体量领先 2.24 倍，美的资产有效率更高",
+      "body": "「华为」累计商标 22,819 件（有效 15,629 件、有效率 68.5%），约为「美的」（10,186 件、有效 7,544 件、有效率 74.1%）的 2.24 倍；无效率方面，华为 31.4%、美的 25.9%，建议结合驳回与未续展清单核查核心字号损耗。"
+    },
+    {
+      "tone": "ok",
+      "tag": "45类商标覆盖情况",
+      "title": "尼斯类别共同覆盖与各企业件数较多的类别",
+      "body": "45 类覆盖方面：华为 45/45 类、美的 45/45 类（共同覆盖 45 类）。共同列入前五的类别为「第9类(科学仪器)、第42类(科技服务)」；华为件数较多的类别：第35类(广告销售·1,346件)、第38类(通讯服务·1,275件)、第41类(教育娱乐·1,313件)；美的件数较多的类别：第7类(机械设备·1,101件)、第11类(灯具空调·3,541件)、第21类(厨房洁具·720件)。"
+    },
+    {
+      "tone": "accent",
+      "tag": "近12月新推品牌雷达",
+      "title": "华为本年新申 981 件保持高速推新",
+      "body": "本年度新增申请：华为 981 件 vs 美的 216 件。近 12 个月公开上新样本共捕获 208 条，代表命名子品牌：华为（O仔、03、智果、PEERIUM）；美的（美的小美精灵、美的小美管家、VITABREEZE、IB）。"
+    },
+    {
+      "tone": "warn",
+      "tag": "近期及历史商标侵权案件",
+      "title": "华为涉诉维权强度突出，当年/近期商标侵权开庭密集",
+      "body": "公开开庭公告累计披露：华为 4,435 条 vs 美的 903 条；在核查样本中，涉商标侵权/不正当竞争占比分别为 华为 65.0%（当年/近期 104 条 / 历史 6 条）、美的 52.5%（当年/近期 30 条 / 历史 66 条），需重点关注当年开庭记录较多的法院与核心涉诉渠道。"
+    }
+  ],
+  "executive_summary": [
+    "【资产规模与有效率】华为商标体量领先 2.24 倍，美的资产有效率更高：「华为」累计商标 22,819 件（有效 15,629 件、有效率 68.5%），约为「美的」（10,186 件、有效 7,544 件、有效率 74.1%）的 2.24 倍；无效率方面，华为 31.4%、美的 25.9%，建议结合驳回与未续展清单核查核心字号损耗。",
+    "【45类商标覆盖情况】尼斯类别共同覆盖与各企业件数较多的类别：45 类覆盖方面：华为 45/45 类、美的 45/45 类（共同覆盖 45 类）。共同列入前五的类别为「第9类(科学仪器)、第42类(科技服务)」；华为件数较多的类别：第35类(广告销售·1,346件)、第38类(通讯服务·1,275件)、第41类(教育娱乐·1,313件)；美的件数较多的类别：第7类(机械设备·1,101件)、第11类(灯具空调·3,541件)、第21类(厨房洁具·720件)。",
+    "【近12月新推品牌雷达】华为本年新申 981 件保持高速推新：本年度新增申请：华为 981 件 vs 美的 216 件。近 12 个月公开上新样本共捕获 208 条，代表命名子品牌：华为（O仔、03、智果、PEERIUM）；美的（美的小美精灵、美的小美管家、VITABREEZE、IB）。",
+    "【近期及历史商标侵权案件】华为涉诉维权强度突出，当年/近期商标侵权开庭密集：公开开庭公告累计披露：华为 4,435 条 vs 美的 903 条；在核查样本中，涉商标侵权/不正当竞争占比分别为 华为 65.0%（当年/近期 104 条 / 历史 6 条）、美的 52.5%（当年/近期 30 条 / 历史 66 条），需重点关注当年开庭记录较多的法院与核心涉诉渠道。"
+  ],
+  "metrics": [
+    {
+      "label": "对标主体数量",
+      "value": "2 家",
+      "hint": "华为技术有限公司、美的集团股份有限公司"
+    },
+    {
+      "label": "商标总量领先",
+      "value": "22,819 件",
+      "hint": "华为 vs 美的 10,186 件"
+    },
+    {
+      "label": "最高有效资产率",
+      "value": "74.1%",
+      "hint": "美的（7,544/10,186）"
+    },
+    {
+      "label": "45类共同覆盖",
+      "value": "45 / 45 类",
+      "hint": "共同列入前五的类别 2 类，差异缺口 0 类"
+    },
+    {
+      "label": "本年新申领先",
+      "value": "981 件",
+      "hint": "华为；近12月样本捕获 208 件"
+    },
+    {
+      "label": "涉商标侵权开庭(当年/近期)",
+      "value": "134 条",
+      "hint": "样本共检出商标侵权 235 条（历史 72 条）"
+    }
+  ],
+  "caliber": {
+    "match_target": "华为技术有限公司、美的集团股份有限公司",
+    "match_type": "按各对标企业全称分别提取全量商标概况、十年年度统计、近期申请/初审状态样本及开庭公告记录",
+    "data_scope": "对标主体包括 华为技术有限公司、美的集团股份有限公司；全量概况与十年趋势（2017–2026）及 45 类覆盖矩阵为企业整体统计口径；近 12 个月（自 2025-12-09 起）上新雷达取自初审公告/商标申请中/实质审查/驳回复审状态样本；涉诉维权按分页样本执行当年/近12个月与较早年份分组。",
+    "reference_basis": "国家知识产权局商标局公开登记概况、尼斯 45 类分类统计、商标状态与申请公告及人民法院公开开庭公告记录。",
+    "products": [
+      "商标概况统计",
+      "商标十年趋势与类别统计",
+      "商标检索与新推状态筛选",
+      "开庭公告与商标维权检索"
+    ],
+    "limit": "商标类别统计中除件数最多的前五类列示精确件数外，其余已覆盖类别归入「其他」聚合桶，是否覆盖 45 类以商标概况全量类别清单为准；年度申请量与注册量分属不同审查队列，仅作规模趋势观察；开庭公告未逐条区分原被告角色，实务研判需结合裁判文书进一步核实。华为开庭公告：上游 total=4435，按单页 50 条预计 89 页，实际请求 4 页、取得 200 条，未纳入 4235 条；采集不完整，停止原因 max_pages。美的开庭公告：上游 total=903，按单页 50 条预计 19 页，实际请求 4 页、取得 200 条，未纳入 703 条；采集不完整，停止原因 max_pages。"
+  },
+  "core_analysis": {
+    "scenario_mode": "compare",
+    "sections": [
+      {
+        "key": "tm_compare",
+        "title": "多企商标资产与45类防线对标",
+        "kind": "custom"
+      },
+      {
+        "key": "matrix_45_compare",
+        "title": "45类尼斯防线矩阵对照",
+        "kind": "table"
+      },
+      {
+        "key": "trend_compare",
+        "title": "十年申请与注册趋势曲线",
+        "kind": "line"
+      },
+      {
+        "key": "recent_brand_radar",
+        "title": "近12月新推品牌与子品牌雷达",
+        "kind": "table"
+      },
+      {
+        "key": "litigation_compare",
+        "title": "近期及历史商标侵权案件对比",
+        "kind": "table"
+      }
+    ],
+    "tm_compare": {
+      "compare_title": "华为 vs 美的",
+      "enterprises": [
+        {
+          "enterprise": "华为技术有限公司",
+          "short_name": "华为",
+          "tm_total": 22819,
+          "tm_valid": 15629,
+          "tm_invalid": 7161,
+          "tm_registered": 13625,
+          "tm_pending": 4028,
+          "tm_contested": 326,
+          "tm_this_year": 981,
+          "valid_rate_pct": 68.5,
+          "invalid_rate_pct": 31.4,
+          "covered_classes_45": 45,
+          "nice_set": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
+          ],
+          "type_counts": {
+            "9": 8925,
+            "42": 4038,
+            "35": 1346,
+            "41": 1313,
+            "38": 1275
+          },
+          "other_class_count": 5791,
+          "top_classes": [
+            {
+              "class_no": 9,
+              "label": "第9类(科学仪器)",
+              "count": 8925
+            },
+            {
+              "class_no": 42,
+              "label": "第42类(科技服务)",
+              "count": 4038
+            },
+            {
+              "class_no": 35,
+              "label": "第35类(广告销售)",
+              "count": 1346
+            },
+            {
+              "class_no": 41,
+              "label": "第41类(教育娱乐)",
+              "count": 1313
+            },
+            {
+              "class_no": 38,
+              "label": "第38类(通讯服务)",
+              "count": 1275
+            }
+          ],
+          "top_classes_display": "第9类(8,925)、第42类(4,038)、第35类(1,346)",
+          "app_year_map": {
+            "2017": 457,
+            "2018": 1004,
+            "2019": 4723,
+            "2020": 3378,
+            "2021": 2824,
+            "2022": 2335,
+            "2023": 1641,
+            "2024": 1683,
+            "2025": 1236,
+            "2026": 886
+          },
+          "reg_year_map": {
+            "2017": 508,
+            "2018": 448,
+            "2019": 957,
+            "2020": 2841,
+            "2021": 2540,
+            "2022": 2440,
+            "2023": 1341,
+            "2024": 1436,
+            "2025": 1224,
+            "2026": 786
+          },
+          "app_trend_info": {
+            "peak_year": "2019",
+            "peak_val": 4723,
+            "last_complete_year": "2025",
+            "last_complete_val": 1236,
+            "prev_complete_year": "2024",
+            "yoy_pct": -26.6
+          },
+          "reg_trend_info": {
+            "peak_year": "2020",
+            "peak_val": 2841,
+            "last_complete_year": "2025",
+            "last_complete_val": 1224,
+            "prev_complete_year": "2024",
+            "yoy_pct": -14.8
+          },
+          "recent_12m_sample_count": 106,
+          "recent_named_sub_brands": [
+            "O仔",
+            "03",
+            "智果",
+            "PEERIUM",
+            "HUAWEI MATEPAD AIR Z",
+            "HUAWEI CLOUD COLINK",
+            "华为基建云",
+            "HUAWEI CCS",
+            "TRUCLEAR",
+            "花粉",
+            "睿影红枫",
+            "花粉俱乐部",
+            "健鸿",
+            "酷灵",
+            "华为云酷灵"
+          ],
+          "recent_top_classes": [
+            {
+              "class_label": "第9类-科学仪器",
+              "count": 34
+            },
+            {
+              "class_label": "第42类-科技服务",
+              "count": 19
+            },
+            {
+              "class_label": "第35类-广告销售",
+              "count": 13
+            },
+            {
+              "class_label": "第38类-通讯服务",
+              "count": 10
+            },
+            {
+              "class_label": "第41类-教育娱乐",
+              "count": 6
+            }
+          ],
+          "total_hearings": 4435,
+          "sample_hearings": 200,
+          "tm_dispute_count": 130,
+          "tm_current_count": 104,
+          "tm_historical_count": 6,
+          "tm_share_pct": 65.0,
+          "top_courts": [
+            {
+              "court": "上海市徐汇区人民法院",
+              "count": 33
+            },
+            {
+              "court": "北京市西城区人民法院",
+              "count": 28
+            },
+            {
+              "court": "北京知识产权法院",
+              "count": 8
+            },
+            {
+              "court": "上海市静安区人民法院",
+              "count": 5
+            },
+            {
+              "court": "上海市杨浦区人民法院",
+              "count": 5
+            }
+          ],
+          "tm_reason_dist": [
+            {
+              "reason": "侵害商标权纠纷",
+              "count": 98
+            },
+            {
+              "reason": "不正当竞争纠纷",
+              "count": 16
+            },
+            {
+              "reason": "侵害商标权及不正当竞争纠纷",
+              "count": 7
+            },
+            {
+              "reason": "侵害商标权纠纷,不正当竞争纠纷",
+              "count": 5
+            },
+            {
+              "reason": "商标行政纠纷",
+              "count": 2
+            }
+          ],
+          "court_dual": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "高频活跃维权/涉诉（当年/近12月涉商标侵权开庭 104 条，历史 6 条）",
+            "current_count": 2,
+            "historical_count": 2,
+            "current_items": [
+              {
+                "category": "侵害商标权/不正当竞争开庭（当年/近12月）",
+                "count": 104,
+                "latest_date": "2026-12-31",
+                "label": "当年/近12个月案号或公告涉商标侵权/不正当竞争开庭 104 条（占样本开庭 130/200 条、约 65.0%）",
+                "severity": "high"
+              },
+              {
+                "category": "开庭公告（近12月/当年案号）",
+                "count": 152,
+                "label": "近12月/当年案号开庭 152 条（样本 200 条 / 累计 4435 条）",
+                "severity": "medium"
+              }
+            ],
+            "historical_items": [
+              {
+                "category": "历史侵害商标权/不正当竞争开庭",
+                "count": 6,
+                "latest_date": "2025-06-30",
+                "label": "历史年份（12个月前）涉商标侵权/不正当竞争开庭样本 6 条"
+              },
+              {
+                "category": "历史开庭公告",
+                "count": 17,
+                "label": "历史年份开庭样本 17 条"
+              }
+            ],
+            "dimensions": {
+              "court_hearings": {
+                "total": 4435,
+                "current": 152,
+                "historical": 17,
+                "by_case_year": true
+              },
+              "tm_infringement_hearings": {
+                "total_hearings": 4435,
+                "sample_hearings": 200,
+                "tm_dispute_sample": 130,
+                "tm_share_pct": 65.0,
+                "current": 104,
+                "historical": 6,
+                "undated": 20
+              }
+            }
+          },
+          "radar_values": [
+            100.0,
+            68.5,
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "enterprise": "美的集团股份有限公司",
+          "short_name": "美的",
+          "tm_total": 10186,
+          "tm_valid": 7544,
+          "tm_invalid": 2636,
+          "tm_registered": 7311,
+          "tm_pending": 1039,
+          "tm_contested": 81,
+          "tm_this_year": 216,
+          "valid_rate_pct": 74.1,
+          "invalid_rate_pct": 25.9,
+          "covered_classes_45": 45,
+          "nice_set": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
+          ],
+          "type_counts": {
+            "11": 3541,
+            "7": 1101,
+            "9": 819,
+            "21": 720,
+            "42": 512
+          },
+          "other_class_count": 3458,
+          "top_classes": [
+            {
+              "class_no": 11,
+              "label": "第11类(灯具空调)",
+              "count": 3541
+            },
+            {
+              "class_no": 7,
+              "label": "第7类(机械设备)",
+              "count": 1101
+            },
+            {
+              "class_no": 9,
+              "label": "第9类(科学仪器)",
+              "count": 819
+            },
+            {
+              "class_no": 21,
+              "label": "第21类(厨房洁具)",
+              "count": 720
+            },
+            {
+              "class_no": 42,
+              "label": "第42类(科技服务)",
+              "count": 512
+            }
+          ],
+          "top_classes_display": "第11类(3,541)、第7类(1,101)、第9类(819)",
+          "app_year_map": {
+            "2017": 610,
+            "2018": 1816,
+            "2019": 575,
+            "2020": 1002,
+            "2021": 1126,
+            "2022": 802,
+            "2023": 677,
+            "2024": 388,
+            "2025": 328,
+            "2026": 187
+          },
+          "reg_year_map": {
+            "2017": 711,
+            "2018": 541,
+            "2019": 1309,
+            "2020": 581,
+            "2021": 1102,
+            "2022": 762,
+            "2023": 370,
+            "2024": 710,
+            "2025": 331,
+            "2026": 244
+          },
+          "app_trend_info": {
+            "peak_year": "2018",
+            "peak_val": 1816,
+            "last_complete_year": "2025",
+            "last_complete_val": 328,
+            "prev_complete_year": "2024",
+            "yoy_pct": -15.5
+          },
+          "reg_trend_info": {
+            "peak_year": "2019",
+            "peak_val": 1309,
+            "last_complete_year": "2025",
+            "last_complete_val": 331,
+            "prev_complete_year": "2024",
+            "yoy_pct": -53.4
+          },
+          "recent_12m_sample_count": 102,
+          "recent_named_sub_brands": [
+            "美的小美精灵",
+            "美的小美管家",
+            "VITABREEZE",
+            "IB",
+            "黑锦鲤",
+            "COLMO",
+            "小乌糖",
+            "MIDEA",
+            "月见柔光",
+            "油桃",
+            "LINVOL 领沃 美的楼宇科技",
+            "LINVOL 领沃",
+            "智进AI",
+            "思进AI",
+            "HOME-R"
+          ],
+          "recent_top_classes": [
+            {
+              "class_label": "第11类-灯具空调",
+              "count": 37
+            },
+            {
+              "class_label": "第9类-科学仪器",
+              "count": 23
+            },
+            {
+              "class_label": "第7类-机械设备",
+              "count": 15
+            },
+            {
+              "class_label": "第42类-科技服务",
+              "count": 11
+            },
+            {
+              "class_label": "第21类-厨房洁具",
+              "count": 6
+            }
+          ],
+          "total_hearings": 903,
+          "sample_hearings": 200,
+          "tm_dispute_count": 105,
+          "tm_current_count": 30,
+          "tm_historical_count": 66,
+          "tm_share_pct": 52.5,
+          "top_courts": [
+            {
+              "court": "慈溪市人民法院",
+              "count": 12
+            },
+            {
+              "court": "北京知识产权法院",
+              "count": 9
+            },
+            {
+              "court": "徐汇区人民法院",
+              "count": 7
+            },
+            {
+              "court": "北京市西城区人民法院",
+              "count": 6
+            },
+            {
+              "court": "中山市第二法院",
+              "count": 6
+            }
+          ],
+          "tm_reason_dist": [
+            {
+              "reason": "侵害商标权纠纷",
+              "count": 87
+            },
+            {
+              "reason": "商标行政纠纷",
+              "count": 9
+            },
+            {
+              "reason": "不正当竞争纠纷",
+              "count": 4
+            },
+            {
+              "reason": "侵害商标权纠纷,不正当竞争纠纷",
+              "count": 3
+            },
+            {
+              "reason": "商标权无效宣告请求行政纠纷",
+              "count": 1
+            }
+          ],
+          "court_dual": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "高频活跃维权/涉诉（当年/近12月涉商标侵权开庭 30 条，历史 66 条）",
+            "current_count": 2,
+            "historical_count": 2,
+            "current_items": [
+              {
+                "category": "侵害商标权/不正当竞争开庭（当年/近12月）",
+                "count": 30,
+                "latest_date": "2026-12-31",
+                "label": "当年/近12个月案号或公告涉商标侵权/不正当竞争开庭 30 条（占样本开庭 105/200 条、约 52.5%）",
+                "severity": "high"
+              },
+              {
+                "category": "开庭公告（近12月/当年案号）",
+                "count": 42,
+                "label": "近12月/当年案号开庭 42 条（样本 200 条 / 累计 903 条）",
+                "severity": "medium"
+              }
+            ],
+            "historical_items": [
+              {
+                "category": "历史侵害商标权/不正当竞争开庭",
+                "count": 66,
+                "latest_date": "2025-12-08",
+                "label": "历史年份（12个月前）涉商标侵权/不正当竞争开庭样本 66 条"
+              },
+              {
+                "category": "历史开庭公告",
+                "count": 124,
+                "label": "历史年份开庭样本 124 条"
+              }
+            ],
+            "dimensions": {
+              "court_hearings": {
+                "total": 903,
+                "current": 42,
+                "historical": 124,
+                "by_case_year": true
+              },
+              "tm_infringement_hearings": {
+                "total_hearings": 903,
+                "sample_hearings": 200,
+                "tm_dispute_sample": 105,
+                "tm_share_pct": 52.5,
+                "current": 30,
+                "historical": 66,
+                "undated": 9
+              }
+            }
+          },
+          "radar_values": [
+            44.6,
+            74.1,
+            100.0,
+            22.0,
+            20.4
+          ]
+        }
+      ],
+      "matrix_45_compare": [
+        {
+          "class_no": 1,
+          "class_label": "第1类",
+          "name": "化学原料",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 2,
+          "class_label": "第2类",
+          "name": "颜料油漆",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 3,
+          "class_label": "第3类",
+          "name": "日化用品",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 4,
+          "class_label": "第4类",
+          "name": "燃料油脂",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 5,
+          "class_label": "第5类",
+          "name": "医药",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 6,
+          "class_label": "第6类",
+          "name": "金属材料",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 7,
+          "class_label": "第7类",
+          "name": "机械设备",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 1101,
+              "display": "1,101 件（重兵核心）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "美的主战场核心类"
+        },
+        {
+          "class_no": 8,
+          "class_label": "第8类",
+          "name": "手工器械",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 9,
+          "class_label": "第9类",
+          "name": "科学仪器",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 8925,
+              "display": "8,925 件（重兵核心）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 819,
+              "display": "819 件（重兵核心）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "双方重兵对垒类"
+        },
+        {
+          "class_no": 10,
+          "class_label": "第10类",
+          "name": "医疗器械",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 11,
+          "class_label": "第11类",
+          "name": "灯具空调",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 3541,
+              "display": "3,541 件（重兵核心）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "美的主战场核心类"
+        },
+        {
+          "class_no": 12,
+          "class_label": "第12类",
+          "name": "运输工具",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 13,
+          "class_label": "第13类",
+          "name": "军火烟火",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 14,
+          "class_label": "第14类",
+          "name": "珠宝钟表",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 15,
+          "class_label": "第15类",
+          "name": "乐器",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 16,
+          "class_label": "第16类",
+          "name": "办公用品",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 17,
+          "class_label": "第17类",
+          "name": "橡胶制品",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 18,
+          "class_label": "第18类",
+          "name": "皮革皮具",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 19,
+          "class_label": "第19类",
+          "name": "建筑材料",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 20,
+          "class_label": "第20类",
+          "name": "家具",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 21,
+          "class_label": "第21类",
+          "name": "厨房洁具",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 720,
+              "display": "720 件（重兵核心）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "美的主战场核心类"
+        },
+        {
+          "class_no": 22,
+          "class_label": "第22类",
+          "name": "绳网袋篷",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 23,
+          "class_label": "第23类",
+          "name": "纱线丝",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 24,
+          "class_label": "第24类",
+          "name": "布料床单",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 25,
+          "class_label": "第25类",
+          "name": "服装鞋帽",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 26,
+          "class_label": "第26类",
+          "name": "钮扣拉链",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 27,
+          "class_label": "第27类",
+          "name": "地毯席垫",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 28,
+          "class_label": "第28类",
+          "name": "健身器材",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 29,
+          "class_label": "第29类",
+          "name": "食品",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 30,
+          "class_label": "第30类",
+          "name": "方便食品",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 31,
+          "class_label": "第31类",
+          "name": "农林生鲜",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 32,
+          "class_label": "第32类",
+          "name": "啤酒饮料",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 33,
+          "class_label": "第33类",
+          "name": "酒",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 34,
+          "class_label": "第34类",
+          "name": "烟草烟具",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 35,
+          "class_label": "第35类",
+          "name": "广告销售",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 1346,
+              "display": "1,346 件（重兵核心）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "华为主战场核心类"
+        },
+        {
+          "class_no": 36,
+          "class_label": "第36类",
+          "name": "金融物管",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 37,
+          "class_label": "第37类",
+          "name": "建筑修理",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 38,
+          "class_label": "第38类",
+          "name": "通讯服务",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 1275,
+              "display": "1,275 件（重兵核心）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "华为主战场核心类"
+        },
+        {
+          "class_no": 39,
+          "class_label": "第39类",
+          "name": "运输贮藏",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 40,
+          "class_label": "第40类",
+          "name": "材料加工",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 41,
+          "class_label": "第41类",
+          "name": "教育娱乐",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 1313,
+              "display": "1,313 件（重兵核心）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "华为主战场核心类"
+        },
+        {
+          "class_no": 42,
+          "class_label": "第42类",
+          "name": "科技服务",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 4038,
+              "display": "4,038 件（重兵核心）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 512,
+              "display": "512 件（重兵核心）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "双方重兵对垒类"
+        },
+        {
+          "class_no": 43,
+          "class_label": "第43类",
+          "name": "餐饮住宿",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 44,
+          "class_label": "第44类",
+          "name": "医疗园艺",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        },
+        {
+          "class_no": 45,
+          "class_label": "第45类",
+          "name": "社会服务",
+          "per_ent": [
+            {
+              "short_name": "华为",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            },
+            {
+              "short_name": "美的",
+              "covered": true,
+              "exact_count": 0,
+              "display": "已覆盖（归入其他）"
+            }
+          ],
+          "covered_enterprises": 2,
+          "battle_tag": "全员防御覆盖"
+        }
+      ],
+      "core_class_battle": [
+        {
+          "class_no": 9,
+          "label": "第9类(科学仪器)",
+          "values": {
+            "华为": 8925,
+            "美的": 819
+          }
+        },
+        {
+          "class_no": 42,
+          "label": "第42类(科技服务)",
+          "values": {
+            "华为": 4038,
+            "美的": 512
+          }
+        },
+        {
+          "class_no": 11,
+          "label": "第11类(灯具空调)",
+          "values": {
+            "华为": 0,
+            "美的": 3541
+          }
+        },
+        {
+          "class_no": 35,
+          "label": "第35类(广告销售)",
+          "values": {
+            "华为": 1346,
+            "美的": 0
+          }
+        },
+        {
+          "class_no": 41,
+          "label": "第41类(教育娱乐)",
+          "values": {
+            "华为": 1313,
+            "美的": 0
+          }
+        },
+        {
+          "class_no": 38,
+          "label": "第38类(通讯服务)",
+          "values": {
+            "华为": 1275,
+            "美的": 0
+          }
+        },
+        {
+          "class_no": 7,
+          "label": "第7类(机械设备)",
+          "values": {
+            "华为": 0,
+            "美的": 1101
+          }
+        },
+        {
+          "class_no": 21,
+          "label": "第21类(厨房洁具)",
+          "values": {
+            "华为": 0,
+            "美的": 720
+          }
+        }
+      ],
+      "shared_fortress": [
+        "第9类(科学仪器)",
+        "第42类(科技服务)"
+      ],
+      "exclusive_fortress": {
+        "华为": [
+          "第35类(广告销售·1,346件)",
+          "第38类(通讯服务·1,275件)",
+          "第41类(教育娱乐·1,313件)"
+        ],
+        "美的": [
+          "第7类(机械设备·1,101件)",
+          "第11类(灯具空调·3,541件)",
+          "第21类(厨房洁具·720件)"
+        ]
+      },
+      "gap_classes": [],
+      "full_covered_classes": 45,
+      "trend_years": [
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "apply_series": [
+        {
+          "name": "华为",
+          "data": [
+            457,
+            1004,
+            4723,
+            3378,
+            2824,
+            2335,
+            1641,
+            1683,
+            1236,
+            886
+          ]
+        },
+        {
+          "name": "美的",
+          "data": [
+            610,
+            1816,
+            575,
+            1002,
+            1126,
+            802,
+            677,
+            388,
+            328,
+            187
+          ]
+        }
+      ],
+      "reg_series": [
+        {
+          "name": "华为",
+          "data": [
+            508,
+            448,
+            957,
+            2841,
+            2540,
+            2440,
+            1341,
+            1436,
+            1224,
+            786
+          ]
+        },
+        {
+          "name": "美的",
+          "data": [
+            711,
+            541,
+            1309,
+            581,
+            1102,
+            762,
+            370,
+            710,
+            331,
+            244
+          ]
+        }
+      ],
+      "recent_brand_radar": [
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "MATE",
+          "申请号": "94986250",
+          "国际分类": "第25类-服装鞋帽",
+          "申请日期": "2026-11-17",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "MATE",
+          "申请号": "94986249",
+          "国际分类": "第18类-皮革皮具",
+          "申请日期": "2026-11-17",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "鸿图",
+          "申请号": "94953433",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-11-16",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京集佳知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94965601",
+          "国际分类": "第20类-家具",
+          "申请日期": "2026-11-16",
+          "当前状态": "等待实质审查",
+          "代理机构": "中国贸促会专利商标事务所有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94965600",
+          "国际分类": "第21类-厨房洁具",
+          "申请日期": "2026-11-16",
+          "当前状态": "等待实质审查",
+          "代理机构": "中国贸促会专利商标事务所有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94965599",
+          "国际分类": "第24类-布料床单",
+          "申请日期": "2026-11-16",
+          "当前状态": "等待实质审查",
+          "代理机构": "中国贸促会专利商标事务所有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94965598",
+          "国际分类": "第25类-服装鞋帽",
+          "申请日期": "2026-11-16",
+          "当前状态": "等待实质审查",
+          "代理机构": "中国贸促会专利商标事务所有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94965597",
+          "国际分类": "第28类-健身器材",
+          "申请日期": "2026-11-16",
+          "当前状态": "等待实质审查",
+          "代理机构": "中国贸促会专利商标事务所有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94965593",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-11-16",
+          "当前状态": "等待实质审查",
+          "代理机构": "中国贸促会专利商标事务所有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94965592",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-11-16",
+          "当前状态": "等待实质审查",
+          "代理机构": "中国贸促会专利商标事务所有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94964354",
+          "国际分类": "第14类-珠宝钟表",
+          "申请日期": "2026-11-16",
+          "当前状态": "等待实质审查",
+          "代理机构": "中国贸促会专利商标事务所有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94964353",
+          "国际分类": "第16类-办公用品",
+          "申请日期": "2026-11-16",
+          "当前状态": "等待实质审查",
+          "代理机构": "中国贸促会专利商标事务所有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94964352",
+          "国际分类": "第18类-皮革皮具",
+          "申请日期": "2026-11-16",
+          "当前状态": "等待实质审查",
+          "代理机构": "中国贸促会专利商标事务所有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "ORIGINTECH",
+          "申请号": "94935170",
+          "国际分类": "第11类-灯具空调",
+          "申请日期": "2026-11-13",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京市金杜律师事务所",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "ORIGINTECH",
+          "申请号": "94935169",
+          "国际分类": "第7类-机械设备",
+          "申请日期": "2026-11-13",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京市金杜律师事务所",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "亲密圈",
+          "申请号": "94916602",
+          "国际分类": "第38类-通讯服务",
+          "申请日期": "2026-11-12",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "亲密圈",
+          "申请号": "94916601",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-11-12",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "亲密圈",
+          "申请号": "94916591",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-11-12",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "音悦家",
+          "申请号": "94909747",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-11-12",
+          "当前状态": "等待实质审查",
+          "代理机构": "中国贸促会专利商标事务所有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "蓝橙实验室",
+          "申请号": "94876608",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-11-10",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "蓝橙实验室",
+          "申请号": "94876605",
+          "国际分类": "第7类-机械设备",
+          "申请日期": "2026-11-10",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "蓝橙实验室",
+          "申请号": "94876604",
+          "国际分类": "第7类-机械设备",
+          "申请日期": "2026-11-10",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "蓝橙实验室",
+          "申请号": "94876603",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-11-10",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "蓝橙实验室",
+          "申请号": "94876602",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-11-10",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "蓝橙实验室",
+          "申请号": "94876599",
+          "国际分类": "第37类-建筑修理",
+          "申请日期": "2026-11-10",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "蓝橙实验室",
+          "申请号": "94876598",
+          "国际分类": "第37类-建筑修理",
+          "申请日期": "2026-11-10",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "蓝橙实验室",
+          "申请号": "94876597",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-11-10",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "KONG FAST",
+          "申请号": "94862879",
+          "国际分类": "第37类-建筑修理",
+          "申请日期": "2026-11-10",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "KONG FAST",
+          "申请号": "94862878",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-11-10",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "KONG FAST",
+          "申请号": "94862876",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-11-10",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "图形",
+          "申请号": "94876607",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-11-10",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "图形",
+          "申请号": "94876606",
+          "国际分类": "第7类-机械设备",
+          "申请日期": "2026-11-10",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "图形",
+          "申请号": "94876601",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-11-10",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "图形",
+          "申请号": "94876600",
+          "国际分类": "第37类-建筑修理",
+          "申请日期": "2026-11-10",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUAWEY",
+          "申请号": "94804763",
+          "国际分类": "第35类-广告销售",
+          "申请日期": "2026-11-05",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUAWEY",
+          "申请号": "94804762",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-11-05",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUIWEI",
+          "申请号": "94804761",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-11-05",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUIWEI",
+          "申请号": "94804760",
+          "国际分类": "第35类-广告销售",
+          "申请日期": "2026-11-05",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUAWIN",
+          "申请号": "94804759",
+          "国际分类": "第35类-广告销售",
+          "申请日期": "2026-11-05",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUAWIN",
+          "申请号": "94804758",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-11-05",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HAWEI",
+          "申请号": "94804757",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-11-05",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HAWEI",
+          "申请号": "94804756",
+          "国际分类": "第35类-广告销售",
+          "申请日期": "2026-11-05",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUAWE",
+          "申请号": "94804755",
+          "国际分类": "第35类-广告销售",
+          "申请日期": "2026-11-05",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUAWE",
+          "申请号": "94804754",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-11-05",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUWEI",
+          "申请号": "94804753",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-11-05",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "美居之家",
+          "申请号": "94741375",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-11-02",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "麦田",
+          "申请号": "94741372",
+          "国际分类": "第11类-灯具空调",
+          "申请日期": "2026-11-02",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "HEATFLASH",
+          "申请号": "94681447",
+          "国际分类": "第11类-灯具空调",
+          "申请日期": "2026-10-29",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "PROTASPLIT NEO",
+          "申请号": "94681446",
+          "国际分类": "第11类-灯具空调",
+          "申请日期": "2026-10-29",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "IEASY KONG",
+          "申请号": "94585929",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-10-23",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "IEASY KONG",
+          "申请号": "94585928",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-10-23",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "IEASY BA",
+          "申请号": "94585927",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-10-23",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "IEASY BA",
+          "申请号": "94585926",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-10-23",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "3D FLOW MAP",
+          "申请号": "94568213",
+          "国际分类": "第11类-灯具空调",
+          "申请日期": "2026-10-22",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "CHRONOS",
+          "申请号": "94475796",
+          "国际分类": "第11类-灯具空调",
+          "申请日期": "2026-10-16",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "GELO",
+          "申请号": "94475795",
+          "国际分类": "第11类-灯具空调",
+          "申请日期": "2026-10-16",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "美居 ONE",
+          "申请号": "94263711",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-29",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "美居",
+          "申请号": "94263707",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-29",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "O仔",
+          "申请号": "94216314",
+          "国际分类": "第28类-健身器材",
+          "申请日期": "2026-09-24",
+          "当前状态": "商标申请中",
+          "代理机构": "北京集佳知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "03",
+          "申请号": "94216303",
+          "国际分类": "第28类-健身器材",
+          "申请日期": "2026-09-24",
+          "当前状态": "商标申请中",
+          "代理机构": "北京集佳知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "微饭宝",
+          "申请号": "94204403",
+          "国际分类": "第11类-灯具空调",
+          "申请日期": "2026-09-24",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "ORACLE EYE",
+          "申请号": "94195819",
+          "国际分类": "第11类-灯具空调",
+          "申请日期": "2026-09-23",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京铸成联合知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94164228",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-22",
+          "当前状态": "初审公告",
+          "代理机构": "北京集佳知识产权代理有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94164224",
+          "国际分类": "第35类-广告销售",
+          "申请日期": "2026-09-22",
+          "当前状态": "初审公告",
+          "代理机构": "北京集佳知识产权代理有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94164223",
+          "国际分类": "第35类-广告销售",
+          "申请日期": "2026-09-22",
+          "当前状态": "初审公告",
+          "代理机构": "北京集佳知识产权代理有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94164219",
+          "国际分类": "第38类-通讯服务",
+          "申请日期": "2026-09-22",
+          "当前状态": "初审公告",
+          "代理机构": "北京集佳知识产权代理有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94164218",
+          "国际分类": "第38类-通讯服务",
+          "申请日期": "2026-09-22",
+          "当前状态": "初审公告",
+          "代理机构": "北京集佳知识产权代理有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94164214",
+          "国际分类": "第41类-教育娱乐",
+          "申请日期": "2026-09-22",
+          "当前状态": "初审公告",
+          "代理机构": "北京集佳知识产权代理有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94164213",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-22",
+          "当前状态": "初审公告",
+          "代理机构": "北京集佳知识产权代理有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94163801",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-09-22",
+          "当前状态": "初审公告",
+          "代理机构": "北京集佳知识产权代理有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94163797",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-09-22",
+          "当前状态": "初审公告",
+          "代理机构": "北京集佳知识产权代理有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "94163796",
+          "国际分类": "第41类-教育娱乐",
+          "申请日期": "2026-09-22",
+          "当前状态": "初审公告",
+          "代理机构": "北京集佳知识产权代理有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "PEERIUM",
+          "申请号": "94150289",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-09-21",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "PEERIUM",
+          "申请号": "94150288",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-21",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUAWEI MATEPAD AIR Z",
+          "申请号": "94144815",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-21",
+          "当前状态": "初审公告",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "美的小美精灵",
+          "申请号": "94126626",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-20",
+          "当前状态": "初审公告",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "美的小美管家",
+          "申请号": "94126625",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-09-20",
+          "当前状态": "初审公告",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "美的小美管家",
+          "申请号": "94126622",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-20",
+          "当前状态": "初审公告",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "美的小美搭子",
+          "申请号": "94127071",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-20",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "美的小美生活搭子",
+          "申请号": "94127070",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-20",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "美的小美搭子",
+          "申请号": "94126624",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-09-20",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "美的精灵",
+          "申请号": "94126623",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-20",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "美的小美生活百搭",
+          "申请号": "94126621",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-09-20",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "美的小美生活百搭",
+          "申请号": "94126620",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-20",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "美的小美生活搭子",
+          "申请号": "94126619",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-09-20",
+          "当前状态": "等待实质审查",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "净铠",
+          "申请号": "94060631",
+          "国际分类": "第11类-灯具空调",
+          "申请日期": "2026-09-16",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "商标名称": "晶铠",
+          "申请号": "94060616",
+          "国际分类": "第11类-灯具空调",
+          "申请日期": "2026-09-16",
+          "当前状态": "等待实质审查",
+          "代理机构": "华进联合专利商标代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUAWEI CLOUD COLINK",
+          "申请号": "93988478",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-11",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUAWEI CLOUD COLINK",
+          "申请号": "93988477",
+          "国际分类": "第38类-通讯服务",
+          "申请日期": "2026-09-11",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUAWEI CLOUD COLINK",
+          "申请号": "93988473",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-09-11",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUAWEI CONSTRUCTION CLOUD SERVICE",
+          "申请号": "93944302",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-09",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "华为基建云",
+          "申请号": "93944300",
+          "国际分类": "第35类-广告销售",
+          "申请日期": "2026-09-09",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUAWEI CCS",
+          "申请号": "93944293",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-09-09",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUAWEI CCS",
+          "申请号": "93944292",
+          "国际分类": "第35类-广告销售",
+          "申请日期": "2026-09-09",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUAWEI CCS",
+          "申请号": "93944286",
+          "国际分类": "第37类-建筑修理",
+          "申请日期": "2026-09-09",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUAWEI CCS",
+          "申请号": "93944285",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-09",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUAWEI CCS",
+          "申请号": "93944284",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-09-09",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUAWEI CCS",
+          "申请号": "93944278",
+          "国际分类": "第35类-广告销售",
+          "申请日期": "2026-09-09",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUAWEI CCS",
+          "申请号": "93944277",
+          "国际分类": "第37类-建筑修理",
+          "申请日期": "2026-09-09",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "HUAWEI CCS",
+          "申请号": "93944276",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-09",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "TRUCLEAR",
+          "申请号": "93944271",
+          "国际分类": "第38类-通讯服务",
+          "申请日期": "2026-09-09",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "华为基建云",
+          "申请号": "93941176",
+          "国际分类": "第37类-建筑修理",
+          "申请日期": "2026-09-09",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "93944315",
+          "国际分类": "第38类-通讯服务",
+          "申请日期": "2026-09-09",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "93941185",
+          "国际分类": "第35类-广告销售",
+          "申请日期": "2026-09-09",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "93941184",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-09-09",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "93941178",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-09",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "图形",
+          "申请号": "93941177",
+          "国际分类": "第37类-建筑修理",
+          "申请日期": "2026-09-09",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "图形标识"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "花粉",
+          "申请号": "93920807",
+          "国际分类": "第37类-建筑修理",
+          "申请日期": "2026-09-08",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "花粉",
+          "申请号": "93920798",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-08",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "睿影红枫",
+          "申请号": "93918586",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-08",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "睿影红枫",
+          "申请号": "93918585",
+          "国际分类": "第41类-教育娱乐",
+          "申请日期": "2026-09-08",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "睿影红枫",
+          "申请号": "93918581",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-09-08",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "花粉俱乐部",
+          "申请号": "93918580",
+          "国际分类": "第41类-教育娱乐",
+          "申请日期": "2026-09-08",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "花粉俱乐部",
+          "申请号": "93918579",
+          "国际分类": "第37类-建筑修理",
+          "申请日期": "2026-09-08",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "花粉俱乐部",
+          "申请号": "93918572",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-08",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "花粉",
+          "申请号": "93918571",
+          "国际分类": "第41类-教育娱乐",
+          "申请日期": "2026-09-08",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "健鸿",
+          "申请号": "93904931",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-08",
+          "当前状态": "初审公告",
+          "代理机构": "北京永新同创知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "酷灵",
+          "申请号": "93869294",
+          "国际分类": "第38类-通讯服务",
+          "申请日期": "2026-09-04",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "华为云酷灵",
+          "申请号": "93869286",
+          "国际分类": "第42类-科技服务",
+          "申请日期": "2026-09-04",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "商标名称": "华为云酷灵",
+          "申请号": "93869273",
+          "国际分类": "第9类-科学仪器",
+          "申请日期": "2026-09-04",
+          "当前状态": "初审公告",
+          "代理机构": "北京超凡知识产权代理有限公司",
+          "是否命名子品牌": "命名子品牌"
+        }
+      ],
+      "all_tm_hearings_samples": [
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)沪0106民初27945号",
+          "公告日期": "2026年案号",
+          "开庭法院": "上海市静安区人民法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "陈东亮、陈铁勇",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "不正当竞争纠纷",
+          "案号": "(2026)粤0304民初34062号",
+          "公告日期": "2026年案号",
+          "开庭法院": "广东省深圳市福田区人民法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "符柳新、深圳市一点成金科技通讯有限公司、深圳市智趣无限科技有限公司",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "知识产权与竞争纠纷",
+          "案号": "(2026)鲁0705民初5931号",
+          "公告日期": "2026-12-03",
+          "开庭法院": "山东省潍坊市奎文区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "华为、王文凯",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷,不正当竞争纠纷",
+          "案号": "(2026)沪0110民初23787号",
+          "公告日期": "2026年案号",
+          "开庭法院": "上海市杨浦区人民法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "上海格物致品网络科技有限公司、深圳市龙岗区华仕电子商务工作室",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)沪73民终1241号",
+          "公告日期": "2026年案号",
+          "开庭法院": "上海知识产权法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "华为技术有限公司",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "不正当竞争纠纷",
+          "案号": "-",
+          "公告日期": "2026-11-17",
+          "开庭法院": "北京市西城区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "北京京东叁佰陆拾度电子商务有限公司、山东亿发互联科技有限公司、王建振",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)粤0304民初18575号",
+          "公告日期": "2026-11-10",
+          "开庭法院": "广东省深圳市福田区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "深圳市凡欧科技有限公司、邢加政、北京京东叁佰陆拾度电子商务有限公司",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "-",
+          "公告日期": "2026-11-11",
+          "开庭法院": "北京市西城区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "王峰、北京京东叁佰陆拾度电子商务有限公司、晋城平立商贸有限公司",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)粤0306民初14777号",
+          "公告日期": "2026-11-09",
+          "开庭法院": "广东省深圳市宝安区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "深圳联盛翔科技有限公司、深圳系月科技有限公司",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)粤0306民初15406号",
+          "公告日期": "2026-11-09",
+          "开庭法院": "广东省深圳市宝安区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "深圳市棠悦网络科技有限公司",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)粤0307民初39966号",
+          "公告日期": "2026-11-04",
+          "开庭法院": "广东省深圳市龙岗区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "深圳市栗嘉科技有限公司、深圳市梧诺桐科技有限公司、梧诺桐公司、北京京东叁佰陆拾度电子商务有限公司 等6方",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "不正当竞争纠纷",
+          "案号": "-",
+          "公告日期": "2026-11-06",
+          "开庭法院": "北京市西城区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "智卡锁公司、北京京东叁佰陆拾度电子商务有限公司、广州智卡锁智能科技有限公司、京东公司",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "不正当竞争纠纷",
+          "案号": "-",
+          "公告日期": "2026-11-05",
+          "开庭法院": "北京市西城区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "沙洋县野画百货店、北京京东叁佰陆拾度电子商务有限公司",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "不正当竞争纠纷",
+          "案号": "-",
+          "公告日期": "2026-11-05",
+          "开庭法院": "北京市西城区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "峡江县祥顺商贸有限公司、北京京东叁佰陆拾度电子商务有限公司",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "-",
+          "公告日期": "2026-10-20",
+          "开庭法院": "广东省广州市南沙区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "史泰龙、广州太玛企业管理有限公司、华为公司、广州宠羡商贸有限公司 等9方",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)渝01民初218号",
+          "公告日期": "2026-09-23",
+          "开庭法院": "重庆市第一中级人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "-",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)晋0107民初12285号",
+          "公告日期": "2026-10-23",
+          "开庭法院": "山西省太原市杏花岭区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "太原峤宇尼电子商务有限公司、任春桥",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)粤0307民初29727号",
+          "公告日期": "2026-10-12",
+          "开庭法院": "广东省深圳市龙岗区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "-",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "-",
+          "公告日期": "2026-09-21",
+          "开庭法院": "广东省广州市白云区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "黄玉安",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)沪0104民初21589号",
+          "公告日期": "2026年案号",
+          "开庭法院": "上海市徐汇区人民法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "上海寻梦信息技术有限公司、卢佳鸿、林兵、林春梅 等13方",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)粤03民终36464号",
+          "公告日期": "2026-10-26",
+          "开庭法院": "广东省深圳市中级人民法院",
+          "公告类型": "开庭传票",
+          "相关当事人": "华为技术有限公司、深圳市浩彩胜贸易有限公司、北京京东叁佰陆拾度电子商务有限公司、深圳市欣晖宇贸易有限公司 等5方",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)京0102民初26386号",
+          "公告日期": "2026-10-14",
+          "开庭法院": "北京市西城区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "广州泓翔商贸有限公司、北京京东叁佰陆拾度电子商务有限公司、广州泓翔商贸有限公司在京东平台泓翔电脑办公店、吴昊洋",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "-",
+          "公告日期": "2026-10-12",
+          "开庭法院": "北京市西城区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "广州泽昂贸易有限公司、京东公司",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "-",
+          "公告日期": "2026-10-09",
+          "开庭法院": "北京市西城区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "任建桥、北京京东叁佰陆拾度电子商务有限公司、太原赫诩迪贸易有限公司",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "华为技术有限公司",
+          "企业简称": "华为",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)沪0106民初27945号",
+          "公告日期": "2026年案号",
+          "开庭法院": "上海市静安区人民法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "陈东亮、陈铁勇",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)粤2072民初30101号",
+          "公告日期": "2026年案号",
+          "开庭法院": "广东省中山市第二人民法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "杨苹、中山市徕蒂电子商务商行、郑泽鹏、高新区小喵订餐餐饮店 等5方",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "-",
+          "公告日期": "2026-10-21",
+          "开庭法院": "广东省揭阳市中级人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "美的公司、黄晓育、林奕青、杨杰 等7方",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "-",
+          "公告日期": "2026-10-10",
+          "开庭法院": "北京市西城区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "义乌市汉德电器有限公司、北京京东叁佰陆拾度电子商务有限公司、杨莹",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)沪0104民初19438号",
+          "公告日期": "2026年案号",
+          "开庭法院": "上海市徐汇区人民法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "上海寻梦信息技术有限公司、林文列",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)沪0104民初19438号",
+          "公告日期": "2026年案号",
+          "开庭法院": "上海市徐汇区人民法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "上海寻梦信息技术有限公司、林文列",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)浙02民初1100号",
+          "公告日期": "2026年案号",
+          "开庭法院": "浙江省宁波市中级人民法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "应维君、沈丽华、广东门帝电器科技有限公司、陈先样 等13方",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)浙0784民初6756号",
+          "公告日期": "2026年案号",
+          "开庭法院": "浙江省金华市永康市人民法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "丁锡昌",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)浙0784民初6756号",
+          "公告日期": "2026年案号",
+          "开庭法院": "浙江省金华市永康市人民法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "丁锡昌",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)沪0104民初19438号",
+          "公告日期": "2026年案号",
+          "开庭法院": "上海市徐汇区人民法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "上海寻梦信息技术有限公司、林文列",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)沪0104民初18058号",
+          "公告日期": "2026年案号",
+          "开庭法院": "上海市徐汇区人民法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "上海寻梦信息技术有限公司、林文信",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2025)粤0307民初73288号",
+          "公告日期": "2026-06-11",
+          "开庭法院": "深圳市龙岗区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "张德标、衡东县奇祥电子商贸有限公司、深圳市劲电充电子科技有限公司",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷,不正当竞争纠纷",
+          "案号": "(2026)浙0282民初12643号",
+          "公告日期": "2026年案号",
+          "开庭法院": "慈溪市人民法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "昆明美智居家电有限公司",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "不正当竞争纠纷",
+          "案号": "(2026)浙0282民初8938号",
+          "公告日期": "2026-05-18",
+          "开庭法院": "慈溪市人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "慈溪市聚米电器有限公司",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "不正当竞争纠纷",
+          "案号": "-",
+          "公告日期": "2026-05-12",
+          "开庭法院": "慈溪市人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "林玉莲、MACRMA8G2Y",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "-",
+          "公告日期": "2026-05-11",
+          "开庭法院": "北京市西城区人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "宋荣、北京京东叁佰陆拾度电子商务有限公司",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "商标行政纠纷",
+          "案号": "(2026)京73行初898号",
+          "公告日期": "2026-04-17",
+          "开庭法院": "北京知识产权法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "国家知识产权局",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "商标行政纠纷",
+          "案号": "(2026)京73行初1013号",
+          "公告日期": "2026-04-16",
+          "开庭法院": "北京知识产权法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "国家知识产权局",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)闽民终221号",
+          "公告日期": "2026年案号",
+          "开庭法院": "福建省高级人民法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "美的集团股份有限公司",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)浙0282民初4131号",
+          "公告日期": "2026-03-05",
+          "开庭法院": "慈溪市人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "东莞市哲骏因百货店(个人独资)",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷,不正当竞争纠纷",
+          "案号": "(2026)浙0282民初4133号",
+          "公告日期": "2026年案号",
+          "开庭法院": "慈溪市人民法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "东莞市哲骏因百货店",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "不正当竞争纠纷",
+          "案号": "-",
+          "公告日期": "2026-03-05",
+          "开庭法院": "慈溪市人民法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "海口市嵇时百货商行(个人独资)",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "不正当竞争纠纷",
+          "案号": "(2026)浙0282民初4128号",
+          "公告日期": "2026年案号",
+          "开庭法院": "慈溪市人民法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "海口市嵇时百货商行",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "商标行政纠纷",
+          "案号": "-",
+          "公告日期": "2026-03-05",
+          "开庭法院": "北京知识产权法院",
+          "公告类型": "起诉状副本及开庭传票",
+          "相关当事人": "国家知识产权局",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)浙0282民初4138号",
+          "公告日期": "2026年案号",
+          "开庭法院": "浙江省宁波市慈溪市人民法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "新野县晏青家电有限公司",
+          "_bucket": "current",
+          "_year": "2026"
+        },
+        {
+          "企业主体": "美的集团股份有限公司",
+          "企业简称": "美的",
+          "时效分层": "当年/近期",
+          "案由": "侵害商标权纠纷",
+          "案号": "(2026)闽民终221号",
+          "公告日期": "2026年案号",
+          "开庭法院": "福建省高级人民法院",
+          "公告类型": "开庭公告",
+          "相关当事人": "美的集团股份有限公司",
+          "_bucket": "current",
+          "_year": "2026"
+        }
+      ],
+      "cutoff_12m": "2025-12-09",
+      "generated_at": "2026-12-09T00:39:52+08:00"
+    },
+    "matrix_45_compare": [
+      {
+        "class_no": 1,
+        "class_label": "第1类",
+        "name": "化学原料",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 2,
+        "class_label": "第2类",
+        "name": "颜料油漆",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 3,
+        "class_label": "第3类",
+        "name": "日化用品",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 4,
+        "class_label": "第4类",
+        "name": "燃料油脂",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 5,
+        "class_label": "第5类",
+        "name": "医药",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 6,
+        "class_label": "第6类",
+        "name": "金属材料",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 7,
+        "class_label": "第7类",
+        "name": "机械设备",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 1101,
+            "display": "1,101 件（重兵核心）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "美的主战场核心类"
+      },
+      {
+        "class_no": 8,
+        "class_label": "第8类",
+        "name": "手工器械",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 9,
+        "class_label": "第9类",
+        "name": "科学仪器",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 8925,
+            "display": "8,925 件（重兵核心）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 819,
+            "display": "819 件（重兵核心）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "双方重兵对垒类"
+      },
+      {
+        "class_no": 10,
+        "class_label": "第10类",
+        "name": "医疗器械",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 11,
+        "class_label": "第11类",
+        "name": "灯具空调",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 3541,
+            "display": "3,541 件（重兵核心）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "美的主战场核心类"
+      },
+      {
+        "class_no": 12,
+        "class_label": "第12类",
+        "name": "运输工具",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 13,
+        "class_label": "第13类",
+        "name": "军火烟火",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 14,
+        "class_label": "第14类",
+        "name": "珠宝钟表",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 15,
+        "class_label": "第15类",
+        "name": "乐器",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 16,
+        "class_label": "第16类",
+        "name": "办公用品",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 17,
+        "class_label": "第17类",
+        "name": "橡胶制品",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 18,
+        "class_label": "第18类",
+        "name": "皮革皮具",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 19,
+        "class_label": "第19类",
+        "name": "建筑材料",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 20,
+        "class_label": "第20类",
+        "name": "家具",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 21,
+        "class_label": "第21类",
+        "name": "厨房洁具",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 720,
+            "display": "720 件（重兵核心）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "美的主战场核心类"
+      },
+      {
+        "class_no": 22,
+        "class_label": "第22类",
+        "name": "绳网袋篷",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 23,
+        "class_label": "第23类",
+        "name": "纱线丝",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 24,
+        "class_label": "第24类",
+        "name": "布料床单",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 25,
+        "class_label": "第25类",
+        "name": "服装鞋帽",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 26,
+        "class_label": "第26类",
+        "name": "钮扣拉链",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 27,
+        "class_label": "第27类",
+        "name": "地毯席垫",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 28,
+        "class_label": "第28类",
+        "name": "健身器材",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 29,
+        "class_label": "第29类",
+        "name": "食品",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 30,
+        "class_label": "第30类",
+        "name": "方便食品",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 31,
+        "class_label": "第31类",
+        "name": "农林生鲜",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 32,
+        "class_label": "第32类",
+        "name": "啤酒饮料",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 33,
+        "class_label": "第33类",
+        "name": "酒",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 34,
+        "class_label": "第34类",
+        "name": "烟草烟具",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 35,
+        "class_label": "第35类",
+        "name": "广告销售",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 1346,
+            "display": "1,346 件（重兵核心）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "华为主战场核心类"
+      },
+      {
+        "class_no": 36,
+        "class_label": "第36类",
+        "name": "金融物管",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 37,
+        "class_label": "第37类",
+        "name": "建筑修理",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 38,
+        "class_label": "第38类",
+        "name": "通讯服务",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 1275,
+            "display": "1,275 件（重兵核心）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "华为主战场核心类"
+      },
+      {
+        "class_no": 39,
+        "class_label": "第39类",
+        "name": "运输贮藏",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 40,
+        "class_label": "第40类",
+        "name": "材料加工",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 41,
+        "class_label": "第41类",
+        "name": "教育娱乐",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 1313,
+            "display": "1,313 件（重兵核心）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "华为主战场核心类"
+      },
+      {
+        "class_no": 42,
+        "class_label": "第42类",
+        "name": "科技服务",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 4038,
+            "display": "4,038 件（重兵核心）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 512,
+            "display": "512 件（重兵核心）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "双方重兵对垒类"
+      },
+      {
+        "class_no": 43,
+        "class_label": "第43类",
+        "name": "餐饮住宿",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 44,
+        "class_label": "第44类",
+        "name": "医疗园艺",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      },
+      {
+        "class_no": 45,
+        "class_label": "第45类",
+        "name": "社会服务",
+        "per_ent": [
+          {
+            "short_name": "华为",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          },
+          {
+            "short_name": "美的",
+            "covered": true,
+            "exact_count": 0,
+            "display": "已覆盖（归入其他）"
+          }
+        ],
+        "covered_enterprises": 2,
+        "battle_tag": "全员防御覆盖"
+      }
+    ],
+    "trend_compare": {
+      "years": [
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "apply": [
+        {
+          "name": "华为",
+          "data": [
+            457,
+            1004,
+            4723,
+            3378,
+            2824,
+            2335,
+            1641,
+            1683,
+            1236,
+            886
+          ]
+        },
+        {
+          "name": "美的",
+          "data": [
+            610,
+            1816,
+            575,
+            1002,
+            1126,
+            802,
+            677,
+            388,
+            328,
+            187
+          ]
+        }
+      ],
+      "reg": [
+        {
+          "name": "华为",
+          "data": [
+            508,
+            448,
+            957,
+            2841,
+            2540,
+            2440,
+            1341,
+            1436,
+            1224,
+            786
+          ]
+        },
+        {
+          "name": "美的",
+          "data": [
+            711,
+            541,
+            1309,
+            581,
+            1102,
+            762,
+            370,
+            710,
+            331,
+            244
+          ]
+        }
+      ]
+    },
+    "recent_brand_radar": [
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "MATE",
+        "申请号": "94986250",
+        "国际分类": "第25类-服装鞋帽",
+        "申请日期": "2026-11-17",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "MATE",
+        "申请号": "94986249",
+        "国际分类": "第18类-皮革皮具",
+        "申请日期": "2026-11-17",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "鸿图",
+        "申请号": "94953433",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-11-16",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京集佳知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94965601",
+        "国际分类": "第20类-家具",
+        "申请日期": "2026-11-16",
+        "当前状态": "等待实质审查",
+        "代理机构": "中国贸促会专利商标事务所有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94965600",
+        "国际分类": "第21类-厨房洁具",
+        "申请日期": "2026-11-16",
+        "当前状态": "等待实质审查",
+        "代理机构": "中国贸促会专利商标事务所有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94965599",
+        "国际分类": "第24类-布料床单",
+        "申请日期": "2026-11-16",
+        "当前状态": "等待实质审查",
+        "代理机构": "中国贸促会专利商标事务所有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94965598",
+        "国际分类": "第25类-服装鞋帽",
+        "申请日期": "2026-11-16",
+        "当前状态": "等待实质审查",
+        "代理机构": "中国贸促会专利商标事务所有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94965597",
+        "国际分类": "第28类-健身器材",
+        "申请日期": "2026-11-16",
+        "当前状态": "等待实质审查",
+        "代理机构": "中国贸促会专利商标事务所有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94965593",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-11-16",
+        "当前状态": "等待实质审查",
+        "代理机构": "中国贸促会专利商标事务所有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94965592",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-11-16",
+        "当前状态": "等待实质审查",
+        "代理机构": "中国贸促会专利商标事务所有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94964354",
+        "国际分类": "第14类-珠宝钟表",
+        "申请日期": "2026-11-16",
+        "当前状态": "等待实质审查",
+        "代理机构": "中国贸促会专利商标事务所有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94964353",
+        "国际分类": "第16类-办公用品",
+        "申请日期": "2026-11-16",
+        "当前状态": "等待实质审查",
+        "代理机构": "中国贸促会专利商标事务所有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94964352",
+        "国际分类": "第18类-皮革皮具",
+        "申请日期": "2026-11-16",
+        "当前状态": "等待实质审查",
+        "代理机构": "中国贸促会专利商标事务所有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "ORIGINTECH",
+        "申请号": "94935170",
+        "国际分类": "第11类-灯具空调",
+        "申请日期": "2026-11-13",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京市金杜律师事务所",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "ORIGINTECH",
+        "申请号": "94935169",
+        "国际分类": "第7类-机械设备",
+        "申请日期": "2026-11-13",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京市金杜律师事务所",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "亲密圈",
+        "申请号": "94916602",
+        "国际分类": "第38类-通讯服务",
+        "申请日期": "2026-11-12",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "亲密圈",
+        "申请号": "94916601",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-11-12",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "亲密圈",
+        "申请号": "94916591",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-11-12",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "音悦家",
+        "申请号": "94909747",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-11-12",
+        "当前状态": "等待实质审查",
+        "代理机构": "中国贸促会专利商标事务所有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "蓝橙实验室",
+        "申请号": "94876608",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-11-10",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "蓝橙实验室",
+        "申请号": "94876605",
+        "国际分类": "第7类-机械设备",
+        "申请日期": "2026-11-10",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "蓝橙实验室",
+        "申请号": "94876604",
+        "国际分类": "第7类-机械设备",
+        "申请日期": "2026-11-10",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "蓝橙实验室",
+        "申请号": "94876603",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-11-10",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "蓝橙实验室",
+        "申请号": "94876602",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-11-10",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "蓝橙实验室",
+        "申请号": "94876599",
+        "国际分类": "第37类-建筑修理",
+        "申请日期": "2026-11-10",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "蓝橙实验室",
+        "申请号": "94876598",
+        "国际分类": "第37类-建筑修理",
+        "申请日期": "2026-11-10",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "蓝橙实验室",
+        "申请号": "94876597",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-11-10",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "KONG FAST",
+        "申请号": "94862879",
+        "国际分类": "第37类-建筑修理",
+        "申请日期": "2026-11-10",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "KONG FAST",
+        "申请号": "94862878",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-11-10",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "KONG FAST",
+        "申请号": "94862876",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-11-10",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "图形",
+        "申请号": "94876607",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-11-10",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "图形",
+        "申请号": "94876606",
+        "国际分类": "第7类-机械设备",
+        "申请日期": "2026-11-10",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "图形",
+        "申请号": "94876601",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-11-10",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "图形",
+        "申请号": "94876600",
+        "国际分类": "第37类-建筑修理",
+        "申请日期": "2026-11-10",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUAWEY",
+        "申请号": "94804763",
+        "国际分类": "第35类-广告销售",
+        "申请日期": "2026-11-05",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUAWEY",
+        "申请号": "94804762",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-11-05",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUIWEI",
+        "申请号": "94804761",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-11-05",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUIWEI",
+        "申请号": "94804760",
+        "国际分类": "第35类-广告销售",
+        "申请日期": "2026-11-05",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUAWIN",
+        "申请号": "94804759",
+        "国际分类": "第35类-广告销售",
+        "申请日期": "2026-11-05",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUAWIN",
+        "申请号": "94804758",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-11-05",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HAWEI",
+        "申请号": "94804757",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-11-05",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HAWEI",
+        "申请号": "94804756",
+        "国际分类": "第35类-广告销售",
+        "申请日期": "2026-11-05",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUAWE",
+        "申请号": "94804755",
+        "国际分类": "第35类-广告销售",
+        "申请日期": "2026-11-05",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUAWE",
+        "申请号": "94804754",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-11-05",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUWEI",
+        "申请号": "94804753",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-11-05",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "美居之家",
+        "申请号": "94741375",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-11-02",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "麦田",
+        "申请号": "94741372",
+        "国际分类": "第11类-灯具空调",
+        "申请日期": "2026-11-02",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "HEATFLASH",
+        "申请号": "94681447",
+        "国际分类": "第11类-灯具空调",
+        "申请日期": "2026-10-29",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "PROTASPLIT NEO",
+        "申请号": "94681446",
+        "国际分类": "第11类-灯具空调",
+        "申请日期": "2026-10-29",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "IEASY KONG",
+        "申请号": "94585929",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-10-23",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "IEASY KONG",
+        "申请号": "94585928",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-10-23",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "IEASY BA",
+        "申请号": "94585927",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-10-23",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "IEASY BA",
+        "申请号": "94585926",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-10-23",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "3D FLOW MAP",
+        "申请号": "94568213",
+        "国际分类": "第11类-灯具空调",
+        "申请日期": "2026-10-22",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "CHRONOS",
+        "申请号": "94475796",
+        "国际分类": "第11类-灯具空调",
+        "申请日期": "2026-10-16",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "GELO",
+        "申请号": "94475795",
+        "国际分类": "第11类-灯具空调",
+        "申请日期": "2026-10-16",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "美居 ONE",
+        "申请号": "94263711",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-29",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "美居",
+        "申请号": "94263707",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-29",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "O仔",
+        "申请号": "94216314",
+        "国际分类": "第28类-健身器材",
+        "申请日期": "2026-09-24",
+        "当前状态": "商标申请中",
+        "代理机构": "北京集佳知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "03",
+        "申请号": "94216303",
+        "国际分类": "第28类-健身器材",
+        "申请日期": "2026-09-24",
+        "当前状态": "商标申请中",
+        "代理机构": "北京集佳知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "微饭宝",
+        "申请号": "94204403",
+        "国际分类": "第11类-灯具空调",
+        "申请日期": "2026-09-24",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "ORACLE EYE",
+        "申请号": "94195819",
+        "国际分类": "第11类-灯具空调",
+        "申请日期": "2026-09-23",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京铸成联合知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94164228",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-22",
+        "当前状态": "初审公告",
+        "代理机构": "北京集佳知识产权代理有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94164224",
+        "国际分类": "第35类-广告销售",
+        "申请日期": "2026-09-22",
+        "当前状态": "初审公告",
+        "代理机构": "北京集佳知识产权代理有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94164223",
+        "国际分类": "第35类-广告销售",
+        "申请日期": "2026-09-22",
+        "当前状态": "初审公告",
+        "代理机构": "北京集佳知识产权代理有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94164219",
+        "国际分类": "第38类-通讯服务",
+        "申请日期": "2026-09-22",
+        "当前状态": "初审公告",
+        "代理机构": "北京集佳知识产权代理有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94164218",
+        "国际分类": "第38类-通讯服务",
+        "申请日期": "2026-09-22",
+        "当前状态": "初审公告",
+        "代理机构": "北京集佳知识产权代理有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94164214",
+        "国际分类": "第41类-教育娱乐",
+        "申请日期": "2026-09-22",
+        "当前状态": "初审公告",
+        "代理机构": "北京集佳知识产权代理有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94164213",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-22",
+        "当前状态": "初审公告",
+        "代理机构": "北京集佳知识产权代理有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94163801",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-09-22",
+        "当前状态": "初审公告",
+        "代理机构": "北京集佳知识产权代理有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94163797",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-09-22",
+        "当前状态": "初审公告",
+        "代理机构": "北京集佳知识产权代理有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "94163796",
+        "国际分类": "第41类-教育娱乐",
+        "申请日期": "2026-09-22",
+        "当前状态": "初审公告",
+        "代理机构": "北京集佳知识产权代理有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "PEERIUM",
+        "申请号": "94150289",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-09-21",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "PEERIUM",
+        "申请号": "94150288",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-21",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUAWEI MATEPAD AIR Z",
+        "申请号": "94144815",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-21",
+        "当前状态": "初审公告",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "美的小美精灵",
+        "申请号": "94126626",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-20",
+        "当前状态": "初审公告",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "美的小美管家",
+        "申请号": "94126625",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-09-20",
+        "当前状态": "初审公告",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "美的小美管家",
+        "申请号": "94126622",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-20",
+        "当前状态": "初审公告",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "美的小美搭子",
+        "申请号": "94127071",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-20",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "美的小美生活搭子",
+        "申请号": "94127070",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-20",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "美的小美搭子",
+        "申请号": "94126624",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-09-20",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "美的精灵",
+        "申请号": "94126623",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-20",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "美的小美生活百搭",
+        "申请号": "94126621",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-09-20",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "美的小美生活百搭",
+        "申请号": "94126620",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-20",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "美的小美生活搭子",
+        "申请号": "94126619",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-09-20",
+        "当前状态": "等待实质审查",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "净铠",
+        "申请号": "94060631",
+        "国际分类": "第11类-灯具空调",
+        "申请日期": "2026-09-16",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "企业简称": "美的",
+        "商标名称": "晶铠",
+        "申请号": "94060616",
+        "国际分类": "第11类-灯具空调",
+        "申请日期": "2026-09-16",
+        "当前状态": "等待实质审查",
+        "代理机构": "华进联合专利商标代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUAWEI CLOUD COLINK",
+        "申请号": "93988478",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-11",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUAWEI CLOUD COLINK",
+        "申请号": "93988477",
+        "国际分类": "第38类-通讯服务",
+        "申请日期": "2026-09-11",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUAWEI CLOUD COLINK",
+        "申请号": "93988473",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-09-11",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUAWEI CONSTRUCTION CLOUD SERVICE",
+        "申请号": "93944302",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-09",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "华为基建云",
+        "申请号": "93944300",
+        "国际分类": "第35类-广告销售",
+        "申请日期": "2026-09-09",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUAWEI CCS",
+        "申请号": "93944293",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-09-09",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUAWEI CCS",
+        "申请号": "93944292",
+        "国际分类": "第35类-广告销售",
+        "申请日期": "2026-09-09",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUAWEI CCS",
+        "申请号": "93944286",
+        "国际分类": "第37类-建筑修理",
+        "申请日期": "2026-09-09",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUAWEI CCS",
+        "申请号": "93944285",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-09",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUAWEI CCS",
+        "申请号": "93944284",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-09-09",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUAWEI CCS",
+        "申请号": "93944278",
+        "国际分类": "第35类-广告销售",
+        "申请日期": "2026-09-09",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUAWEI CCS",
+        "申请号": "93944277",
+        "国际分类": "第37类-建筑修理",
+        "申请日期": "2026-09-09",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "HUAWEI CCS",
+        "申请号": "93944276",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-09",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "TRUCLEAR",
+        "申请号": "93944271",
+        "国际分类": "第38类-通讯服务",
+        "申请日期": "2026-09-09",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "华为基建云",
+        "申请号": "93941176",
+        "国际分类": "第37类-建筑修理",
+        "申请日期": "2026-09-09",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "93944315",
+        "国际分类": "第38类-通讯服务",
+        "申请日期": "2026-09-09",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "93941185",
+        "国际分类": "第35类-广告销售",
+        "申请日期": "2026-09-09",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "93941184",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-09-09",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "93941178",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-09",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "图形",
+        "申请号": "93941177",
+        "国际分类": "第37类-建筑修理",
+        "申请日期": "2026-09-09",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "图形标识"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "花粉",
+        "申请号": "93920807",
+        "国际分类": "第37类-建筑修理",
+        "申请日期": "2026-09-08",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "花粉",
+        "申请号": "93920798",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-08",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "睿影红枫",
+        "申请号": "93918586",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-08",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "睿影红枫",
+        "申请号": "93918585",
+        "国际分类": "第41类-教育娱乐",
+        "申请日期": "2026-09-08",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "睿影红枫",
+        "申请号": "93918581",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-09-08",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "花粉俱乐部",
+        "申请号": "93918580",
+        "国际分类": "第41类-教育娱乐",
+        "申请日期": "2026-09-08",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "花粉俱乐部",
+        "申请号": "93918579",
+        "国际分类": "第37类-建筑修理",
+        "申请日期": "2026-09-08",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "花粉俱乐部",
+        "申请号": "93918572",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-08",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "花粉",
+        "申请号": "93918571",
+        "国际分类": "第41类-教育娱乐",
+        "申请日期": "2026-09-08",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "健鸿",
+        "申请号": "93904931",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-08",
+        "当前状态": "初审公告",
+        "代理机构": "北京永新同创知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "酷灵",
+        "申请号": "93869294",
+        "国际分类": "第38类-通讯服务",
+        "申请日期": "2026-09-04",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "华为云酷灵",
+        "申请号": "93869286",
+        "国际分类": "第42类-科技服务",
+        "申请日期": "2026-09-04",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      },
+      {
+        "企业主体": "华为技术有限公司",
+        "企业简称": "华为",
+        "商标名称": "华为云酷灵",
+        "申请号": "93869273",
+        "国际分类": "第9类-科学仪器",
+        "申请日期": "2026-09-04",
+        "当前状态": "初审公告",
+        "代理机构": "北京超凡知识产权代理有限公司",
+        "是否命名子品牌": "命名子品牌"
+      }
+    ],
+    "litigation_compare": [
+      {
+        "企业主体": "华为技术有限公司",
+        "开庭累计披露": 4435,
+        "核查样本条数": 200,
+        "涉商标/不正当竞争": 130,
+        "商标纠纷占比": "65.0%",
+        "当年/近期案号": 104,
+        "历史年份案号": 6,
+        "高频法院": "上海市徐汇区人民法院(33)、北京市西城区人民法院(28)"
+      },
+      {
+        "企业主体": "美的集团股份有限公司",
+        "开庭累计披露": 903,
+        "核查样本条数": 200,
+        "涉商标/不正当竞争": 105,
+        "商标纠纷占比": "52.5%",
+        "当年/近期案号": 30,
+        "历史年份案号": 66,
+        "高频法院": "慈溪市人民法院(12)、北京知识产权法院(9)"
+      }
+    ]
+  },
+  "representative_records": [
+    {
+      "企业主体": "华为技术有限公司",
+      "企业简称": "华为",
+      "商标名称": "MATE",
+      "申请号": "94986250",
+      "国际分类": "第25类-服装鞋帽",
+      "申请日期": "2026-11-17",
+      "当前状态": "等待实质审查",
+      "代理机构": "北京永新同创知识产权代理有限公司",
+      "是否命名子品牌": "命名子品牌"
+    },
+    {
+      "企业主体": "华为技术有限公司",
+      "企业简称": "华为",
+      "商标名称": "MATE",
+      "申请号": "94986249",
+      "国际分类": "第18类-皮革皮具",
+      "申请日期": "2026-11-17",
+      "当前状态": "等待实质审查",
+      "代理机构": "北京永新同创知识产权代理有限公司",
+      "是否命名子品牌": "命名子品牌"
+    },
+    {
+      "企业主体": "华为技术有限公司",
+      "企业简称": "华为",
+      "商标名称": "鸿图",
+      "申请号": "94953433",
+      "国际分类": "第42类-科技服务",
+      "申请日期": "2026-11-16",
+      "当前状态": "等待实质审查",
+      "代理机构": "北京集佳知识产权代理有限公司",
+      "是否命名子品牌": "命名子品牌"
+    },
+    {
+      "企业主体": "华为技术有限公司",
+      "企业简称": "华为",
+      "商标名称": "图形",
+      "申请号": "94965601",
+      "国际分类": "第20类-家具",
+      "申请日期": "2026-11-16",
+      "当前状态": "等待实质审查",
+      "代理机构": "中国贸促会专利商标事务所有限公司",
+      "是否命名子品牌": "图形标识"
+    },
+    {
+      "企业主体": "华为技术有限公司",
+      "企业简称": "华为",
+      "商标名称": "图形",
+      "申请号": "94965600",
+      "国际分类": "第21类-厨房洁具",
+      "申请日期": "2026-11-16",
+      "当前状态": "等待实质审查",
+      "代理机构": "中国贸促会专利商标事务所有限公司",
+      "是否命名子品牌": "图形标识"
+    },
+    {
+      "企业主体": "华为技术有限公司",
+      "企业简称": "华为",
+      "商标名称": "图形",
+      "申请号": "94965599",
+      "国际分类": "第24类-布料床单",
+      "申请日期": "2026-11-16",
+      "当前状态": "等待实质审查",
+      "代理机构": "中国贸促会专利商标事务所有限公司",
+      "是否命名子品牌": "图形标识"
+    },
+    {
+      "企业主体": "华为技术有限公司",
+      "企业简称": "华为",
+      "商标名称": "图形",
+      "申请号": "94965598",
+      "国际分类": "第25类-服装鞋帽",
+      "申请日期": "2026-11-16",
+      "当前状态": "等待实质审查",
+      "代理机构": "中国贸促会专利商标事务所有限公司",
+      "是否命名子品牌": "图形标识"
+    },
+    {
+      "企业主体": "华为技术有限公司",
+      "企业简称": "华为",
+      "商标名称": "图形",
+      "申请号": "94965597",
+      "国际分类": "第28类-健身器材",
+      "申请日期": "2026-11-16",
+      "当前状态": "等待实质审查",
+      "代理机构": "中国贸促会专利商标事务所有限公司",
+      "是否命名子品牌": "图形标识"
+    },
+    {
+      "企业主体": "华为技术有限公司",
+      "企业简称": "华为",
+      "商标名称": "图形",
+      "申请号": "94965593",
+      "国际分类": "第42类-科技服务",
+      "申请日期": "2026-11-16",
+      "当前状态": "等待实质审查",
+      "代理机构": "中国贸促会专利商标事务所有限公司",
+      "是否命名子品牌": "图形标识"
+    },
+    {
+      "企业主体": "华为技术有限公司",
+      "企业简称": "华为",
+      "商标名称": "图形",
+      "申请号": "94965592",
+      "国际分类": "第9类-科学仪器",
+      "申请日期": "2026-11-16",
+      "当前状态": "等待实质审查",
+      "代理机构": "中国贸促会专利商标事务所有限公司",
+      "是否命名子品牌": "图形标识"
+    },
+    {
+      "企业主体": "华为技术有限公司",
+      "企业简称": "华为",
+      "商标名称": "图形",
+      "申请号": "94964354",
+      "国际分类": "第14类-珠宝钟表",
+      "申请日期": "2026-11-16",
+      "当前状态": "等待实质审查",
+      "代理机构": "中国贸促会专利商标事务所有限公司",
+      "是否命名子品牌": "图形标识"
+    },
+    {
+      "企业主体": "华为技术有限公司",
+      "企业简称": "华为",
+      "商标名称": "图形",
+      "申请号": "94964353",
+      "国际分类": "第16类-办公用品",
+      "申请日期": "2026-11-16",
+      "当前状态": "等待实质审查",
+      "代理机构": "中国贸促会专利商标事务所有限公司",
+      "是否命名子品牌": "图形标识"
+    },
+    {
+      "企业主体": "华为技术有限公司",
+      "企业简称": "华为",
+      "商标名称": "图形",
+      "申请号": "94964352",
+      "国际分类": "第18类-皮革皮具",
+      "申请日期": "2026-11-16",
+      "当前状态": "等待实质审查",
+      "代理机构": "中国贸促会专利商标事务所有限公司",
+      "是否命名子品牌": "图形标识"
+    },
+    {
+      "企业主体": "美的集团股份有限公司",
+      "企业简称": "美的",
+      "商标名称": "ORIGINTECH",
+      "申请号": "94935170",
+      "国际分类": "第11类-灯具空调",
+      "申请日期": "2026-11-13",
+      "当前状态": "等待实质审查",
+      "代理机构": "北京市金杜律师事务所",
+      "是否命名子品牌": "命名子品牌"
+    },
+    {
+      "企业主体": "美的集团股份有限公司",
+      "企业简称": "美的",
+      "商标名称": "ORIGINTECH",
+      "申请号": "94935169",
+      "国际分类": "第7类-机械设备",
+      "申请日期": "2026-11-13",
+      "当前状态": "等待实质审查",
+      "代理机构": "北京市金杜律师事务所",
+      "是否命名子品牌": "命名子品牌"
+    },
+    {
+      "企业主体": "华为技术有限公司",
+      "企业简称": "华为",
+      "商标名称": "亲密圈",
+      "申请号": "94916602",
+      "国际分类": "第38类-通讯服务",
+      "申请日期": "2026-11-12",
+      "当前状态": "等待实质审查",
+      "代理机构": "北京超凡知识产权代理有限公司",
+      "是否命名子品牌": "命名子品牌"
+    },
+    {
+      "企业主体": "华为技术有限公司",
+      "企业简称": "华为",
+      "商标名称": "亲密圈",
+      "申请号": "94916601",
+      "国际分类": "第9类-科学仪器",
+      "申请日期": "2026-11-12",
+      "当前状态": "等待实质审查",
+      "代理机构": "北京超凡知识产权代理有限公司",
+      "是否命名子品牌": "命名子品牌"
+    },
+    {
+      "企业主体": "华为技术有限公司",
+      "企业简称": "华为",
+      "商标名称": "亲密圈",
+      "申请号": "94916591",
+      "国际分类": "第42类-科技服务",
+      "申请日期": "2026-11-12",
+      "当前状态": "等待实质审查",
+      "代理机构": "北京超凡知识产权代理有限公司",
+      "是否命名子品牌": "命名子品牌"
+    },
+    {
+      "企业主体": "华为技术有限公司",
+      "企业简称": "华为",
+      "商标名称": "音悦家",
+      "申请号": "94909747",
+      "国际分类": "第42类-科技服务",
+      "申请日期": "2026-11-12",
+      "当前状态": "等待实质审查",
+      "代理机构": "中国贸促会专利商标事务所有限公司",
+      "是否命名子品牌": "命名子品牌"
+    },
+    {
+      "企业主体": "美的集团股份有限公司",
+      "企业简称": "美的",
+      "商标名称": "蓝橙实验室",
+      "申请号": "94876608",
+      "国际分类": "第42类-科技服务",
+      "申请日期": "2026-11-10",
+      "当前状态": "等待实质审查",
+      "代理机构": "华进联合专利商标代理有限公司",
+      "是否命名子品牌": "命名子品牌"
+    }
+  ],
+  "insights": [
+    {
+      "feature": "[核心发现] 资产体量与有效健康度分化",
+      "evidence": "「华为」累计商标 22,819 件（有效 15,629 件、有效率 68.5%），约为「美的」（10,186 件、有效 7,544 件、有效率 74.1%）的 2.24 倍；无效率方面，华为 31.4%、美的 25.9%，建议结合驳回与未续展清单核查核心字号损耗。",
+      "interpretation": "建议对标头部有效率 74.1%，复核历史无效/驳回商标成因并清理低效冗余注册。"
+    },
+    {
+      "feature": "[核心发现] 各企业商标前五类别的重合与差异",
+      "evidence": "45 类覆盖方面：华为 45/45 类、美的 45/45 类（共同覆盖 45 类）。共同列入前五的类别为「第9类(科学仪器)、第42类(科技服务)」；华为件数较多的类别：第35类(广告销售·1,346件)、第38类(通讯服务·1,275件)、第41类(教育娱乐·1,313件)；美的件数较多的类别：第7类(机械设备·1,101件)、第11类(灯具空调·3,541件)、第21类(厨房洁具·720件)。",
+      "interpretation": "建议对多家企业共同列入前五的类别持续查阅新申请，关注近似商标及异议公告。"
+    },
+    {
+      "feature": "[核心发现] 近12月子品牌上新与产品线动向",
+      "evidence": "本年度新增申请：华为 981 件 vs 美的 216 件。近 12 个月公开上新样本共捕获 208 条，代表命名子品牌：华为（O仔、03、智果、PEERIUM）；美的（美的小美精灵、美的小美管家、VITABREEZE、IB）。",
+      "interpretation": "建议持续跟踪对手在初审公告与实质审查阶段释放的新子品牌，前置预判新品类与生态布局方向。"
+    },
+    {
+      "feature": "[高关注] 近期及历史商标侵权案件",
+      "evidence": "公开开庭公告累计披露：华为 4,435 条 vs 美的 903 条；在核查样本中，涉商标侵权/不正当竞争占比分别为 华为 65.0%（当年/近期 104 条 / 历史 6 条）、美的 52.5%（当年/近期 30 条 / 历史 66 条），需重点关注当年开庭记录较多的法院与核心涉诉渠道。",
+      "interpretation": "建议区分原告主动打假维权与被告侵权应诉，重点跟踪当年/近12个月新增案号，排查渠道联防与字号合规边界。"
+    }
+  ],
+  "risk_dual_track": {
+    "cutoff_date": "2025-12-09",
+    "months": 12,
+    "verdict": "高频维权动态（对标主体当年/近12个月共检出商标侵权/不正当竞争开庭 134 条，历史年份 72 条）",
+    "current_count": 2,
+    "historical_count": 2,
+    "current_items": [
+      {
+        "category": "华为 · 商标侵权/不正当竞争（当年/近12月）",
+        "count": 104,
+        "label": "累计开庭 4,435 条；样本 200 条中涉商标/不正当竞争 130 条（约 65.0%），其中当年/近12个月 104 条",
+        "severity": "high"
+      },
+      {
+        "category": "美的 · 商标侵权/不正当竞争（当年/近12月）",
+        "count": 30,
+        "label": "累计开庭 903 条；样本 200 条中涉商标/不正当竞争 105 条（约 52.5%），其中当年/近12个月 30 条",
+        "severity": "high"
+      }
+    ],
+    "historical_items": [
+      {
+        "category": "华为 · 历史商标侵权/不正当竞争",
+        "count": 6,
+        "label": "12个月前历史年份涉商标侵权/不正当竞争开庭样本 6 条"
+      },
+      {
+        "category": "美的 · 历史商标侵权/不正当竞争",
+        "count": 66,
+        "label": "12个月前历史年份涉商标侵权/不正当竞争开庭样本 66 条"
+      }
+    ],
+    "dimensions": {
+      "华为": {
+        "total_hearings": 4435,
+        "sample_hearings": 200,
+        "tm_dispute": 130,
+        "tm_current": 104,
+        "tm_historical": 6
+      },
+      "美的": {
+        "total_hearings": 903,
+        "sample_hearings": 200,
+        "tm_dispute": 105,
+        "tm_current": 30,
+        "tm_historical": 66
+      }
+    }
+  },
+  "data_source": {
+    "mcp_server": "trademark-mcp-server",
+    "scenario_mode": "compare",
+    "products": [
+      {
+        "name": "商标概况统计",
+        "product_id": "671357d127ab3417e1f3f21b"
+      },
+      {
+        "name": "商标十年趋势与类别统计",
+        "product_id": "66d5b7df537c3f61d646c2dc"
+      },
+      {
+        "name": "商标检索与新推状态筛选",
+        "product_id": "66b485eadaf8c77fb249a3cc"
+      },
+      {
+        "name": "开庭公告与商标维权检索",
+        "product_id": "66a0e123bc2d198e864482c4"
+      }
+    ],
+    "generated_at": "2026-12-09T00:39:52+08:00",
+    "dry_run": false,
+    "quality_report": {
+      "total_sections": 5,
+      "populated_sections": 5,
+      "empty_sections": 0,
+      "coverage_pct": 100,
+      "section_coverage_pct": 100,
+      "detail_coverage": [
+        {
+          "scope": "华为开庭公告",
+          "fetched": 200,
+          "total": 4435,
+          "pct": 4.51,
+          "status": "partial"
+        },
+        {
+          "scope": "美的开庭公告",
+          "fetched": 200,
+          "total": 903,
+          "pct": 22.15,
+          "status": "partial"
+        }
+      ],
+      "field_completeness": {
+        "basis": "代表记录",
+        "filled": 180,
+        "slots": 180,
+        "pct": 100.0
+      },
+      "scope_note": "章节覆盖 5/5 · 明细采集 华为开庭公告 200/4,435、美的开庭公告 200/903，按样本解读 · 代表记录字段完整率约 100%（180/180）"
+    },
+    "data_hygiene": {
+      "raw_records": 704,
+      "dedup_removed": 0,
+      "clean_records": 704,
+      "anomaly_count": 0,
+      "anomalies": [],
+      "datasets": [
+        {
+          "dataset": "华为近期上新样本",
+          "raw_count": 175,
+          "dedup_removed": 0,
+          "clean_count": 175,
+          "anomaly_count": 0,
+          "anomalies": []
+        },
+        {
+          "dataset": "华为开庭公告样本",
+          "raw_count": 200,
+          "dedup_removed": 0,
+          "clean_count": 200,
+          "anomaly_count": 0,
+          "anomalies": []
+        },
+        {
+          "dataset": "美的近期上新样本",
+          "raw_count": 129,
+          "dedup_removed": 0,
+          "clean_count": 129,
+          "anomaly_count": 0,
+          "anomalies": []
+        },
+        {
+          "dataset": "美的开庭公告样本",
+          "raw_count": 200,
+          "dedup_removed": 0,
+          "clean_count": 200,
+          "anomaly_count": 0,
+          "anomalies": []
+        }
+      ],
+      "summary_text": "核查商标原始明细 704 条，清洗后有效 704 条。"
+    },
+    "enabled_modules": {
+      "mode": "compare",
+      "extended_enabled": true,
+      "deep_probe_enabled": true
+    },
+    "pagination": {
+      "华为开庭公告": {
+        "sample_size": null,
+        "page_size": 50,
+        "max_pages": 4,
+        "call_budget": 4,
+        "estimated_calls": 4,
+        "collection_mode": "coverage",
+        "upstream_total": 4435,
+        "latest_total": 4435,
+        "total_pages": 89,
+        "pages_fetched": 4,
+        "pages_succeeded": 4,
+        "rows_fetched": 200,
+        "rows_accepted": 200,
+        "rows_scanned": 200,
+        "sample_count": 200,
+        "remaining_rows": 4235,
+        "unfetched_rows": 4235,
+        "remaining_pages": 85,
+        "source_exhausted": false,
+        "stop_reason": "max_pages",
+        "failed_page": null,
+        "repeated_from_page": null
+      },
+      "美的开庭公告": {
+        "sample_size": null,
+        "page_size": 50,
+        "max_pages": 4,
+        "call_budget": 4,
+        "estimated_calls": 4,
+        "collection_mode": "coverage",
+        "upstream_total": 903,
+        "latest_total": 903,
+        "total_pages": 19,
+        "pages_fetched": 4,
+        "pages_succeeded": 4,
+        "rows_fetched": 200,
+        "rows_accepted": 200,
+        "rows_scanned": 200,
+        "sample_count": 200,
+        "remaining_rows": 703,
+        "unfetched_rows": 703,
+        "remaining_pages": 15,
+        "source_exhausted": false,
+        "stop_reason": "max_pages",
+        "failed_page": null,
+        "repeated_from_page": null
+      }
+    },
+    "call_usage": {
+      "executed_requests": 20,
+      "reused_requests": 0,
+      "scope": "current_report_only"
+    }
+  },
+  "deliverables": [
+    {
+      "kind": "docx",
+      "title": "商标防线横向对标专报（Word 专报）",
+      "path": "商标防线横向对标专报_华为_vs_美的.docx"
+    },
+    {
+      "kind": "data_json",
+      "title": "结构化分析数据包",
+      "path": "data.json"
+    }
+  ],
+  "data_insights": [
+    {
+      "topic": "品牌布局对比",
+      "evidence": "各企业共同覆盖的商标类别为 45 / 45 类，本年新增申请数量最高为 981 件",
+      "conclusion": "大类交集和近期申请体现不同层面，应按类似群与核定商品核查实际冲突",
+      "tag": "核查重点",
+      "tone": "info",
+      "sentence": "各企业共同覆盖的商标类别为 45 / 45 类，本年新增申请数量最高为 981 件。大类交集和近期申请体现不同层面，应按类似群与核定商品核查实际冲突。",
+      "index": "01",
+      "scope_note": "章节覆盖 5/5 · 明细采集 华为开庭公告 200/4,435、美的开庭公告 200/903，按样本解读 · 代表记录字段完整率约 100%（180/180）"
+    },
+    {
+      "topic": "华为商标体量领先 2.24 倍，美的资产有效率更高",
+      "tag": "资产规模与有效率",
+      "tone": "warn",
+      "evidence": "「华为」累计商标 22,819 件（有效 15,629 件、有效率 68.5%），约为「美的」（10,186 件、有效 7,544 件、有效率 74.1%）的 2.24 倍；无效率方面，华为 31.4%、美的 25.9%。",
+      "conclusion": "建议结合驳回与未续展清单核查核心字号损耗。",
+      "index": "02",
+      "sentence": "「华为」累计商标 22,819 件（有效 15,629 件、有效率 68.5%），约为「美的」（10,186 件、有效 7,544 件、有效率 74.1%）的 2.24 倍；无效率方面，华为 31.4%、美的 25.9%。建议结合驳回与未续展清单核查核心字号损耗。"
+    },
+    {
+      "topic": "华为本年新申 981 件保持高速推新",
+      "tag": "样本观察",
+      "tone": "info",
+      "evidence": "本年度新增申请：华为 981 件 vs 美的 216 件；近 12 个月公开上新样本共捕获 208 条，代表命名子品牌：华为（O仔、03、智果、PEERIUM）。",
+      "conclusion": "美的（美的小美精灵、美的小美管家、VITABREEZE、IB）。",
+      "index": "03",
+      "sentence": "本年度新增申请：华为 981 件 vs 美的 216 件；近 12 个月公开上新样本共捕获 208 条，代表命名子品牌：华为（O仔、03、智果、PEERIUM）。美的（美的小美精灵、美的小美管家、VITABREEZE、IB）。"
+    },
+    {
+      "topic": "各企业商标前五类别的重合与差异",
+      "tag": "需核查",
+      "tone": "warn",
+      "evidence": "45 类覆盖方面：华为 45/45 类、美的 45/45 类（共同覆盖 45 类）。共同列入前五的类别为「第9类(科学仪器)、第42类(科技服务)」；华为件数较多的类别：第35类(广告销售·1,346件)、第38类(通讯服务·1,275件)、第41类(教育娱乐·1,313件)；美的件数较多的类别：第7类(机械设备·1,101件)、第11类(灯具空调·3,541件)、第21类(厨房洁具·720件)。",
+      "conclusion": "建议对多家企业共同列入前五的类别持续查阅新申请，关注近似商标及异议公告。",
+      "index": "04",
+      "sentence": "45 类覆盖方面：华为 45/45 类、美的 45/45 类（共同覆盖 45 类）。共同列入前五的类别为「第9类(科学仪器)、第42类(科技服务)」；华为件数较多的类别：第35类(广告销售·1,346件)、第38类(通讯服务·1,275件)、第41类(教育娱乐·1,313件)；美的件数较多的类别：第7类(机械设备·1,101件)、第11类(灯具空调·3,541件)、第21类(厨房洁具·720件)。建议对多家企业共同列入前五的类别持续查阅新申请，关注近似商标及异议公告。"
+    },
+    {
+      "topic": "近期及历史商标侵权案件",
+      "tag": "样本观察",
+      "tone": "info",
+      "evidence": "公开开庭公告累计披露：华为 4,435 条 vs 美的 903 条；在核查样本中，涉商标侵权/不正当竞争占比分别为 华为 65.0%（当年/近期 104 条 / 历史 6 条）、美的 52.5%（当年/近期 30 条 / 历史 66 条），需重点关注当年开庭记录较多的法院与核心涉诉渠道。",
+      "conclusion": "建议区分原告主动打假维权与被告侵权应诉，重点跟踪当年/近12个月新增案号，排查渠道联防与字号合规边界。",
+      "index": "05",
+      "sentence": "公开开庭公告累计披露：华为 4,435 条 vs 美的 903 条；在核查样本中，涉商标侵权/不正当竞争占比分别为 华为 65.0%（当年/近期 104 条 / 历史 6 条）、美的 52.5%（当年/近期 30 条 / 历史 66 条），需重点关注当年开庭记录较多的法院与核心涉诉渠道。建议区分原告主动打假维权与被告侵权应诉，重点跟踪当年/近12个月新增案号，排查渠道联防与字号合规边界。"
+    },
+    {
+      "topic": "当前与历史风险记录",
+      "tag": "风险记录待核",
+      "tone": "warn",
+      "evidence": "近 12 个月核查起点为 2025-12-09。当前存续或近 12 个月新增的风险事项 2 类（累计开庭 4,435 条；样本 200 条中涉商标/不正当竞争 130 条（约 65.0%），其中当年/近12个月 104 条、累计开庭 903 条；样本 200 条中涉商标/不正当竞争 105 条（约 52.5%），其中当年/近12个月 30 条），历史风险记录 2 类（12个月前历史年份涉商标侵权/不正当竞争开庭样本 6 条、12个月前历史年份涉商标侵权/不正当竞争开庭样本 66 条）。",
+      "conclusion": "先按案号区分在办与历史事项，再核对涉案金额、履行状态与本次合作的关联。",
+      "index": "06",
+      "sentence": "近 12 个月核查起点为 2025-12-09。当前存续或近 12 个月新增的风险事项 2 类（累计开庭 4,435 条；样本 200 条中涉商标/不正当竞争 130 条（约 65.0%），其中当年/近12个月 104 条、累计开庭 903 条；样本 200 条中涉商标/不正当竞争 105 条（约 52.5%），其中当年/近12个月 30 条），历史风险记录 2 类（12个月前历史年份涉商标侵权/不正当竞争开庭样本 6 条、12个月前历史年份涉商标侵权/不正当竞争开庭样本 66 条）。先按案号区分在办与历史事项，再核对涉案金额、履行状态与本次合作的关联。"
+    }
+  ],
+  "decision_evidence": [
+    {
+      "topic": "品牌布局对比",
+      "evidence": "各企业共同覆盖的商标类别为 45 / 45 类，本年新增申请数量最高为 981 件",
+      "conclusion": "大类交集和近期申请体现不同层面，应按类似群与核定商品核查实际冲突",
+      "tag": "核查重点",
+      "tone": "info",
+      "sentence": "各企业共同覆盖的商标类别为 45 / 45 类，本年新增申请数量最高为 981 件。大类交集和近期申请体现不同层面，应按类似群与核定商品核查实际冲突。"
+    }
+  ]
+}
